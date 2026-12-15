@@ -11,6 +11,7 @@
  */
 import { gsap, reducedMotion } from './motion/core';
 import { validateLead, leadSummary, type LeadField, type LeadLabels, type LeadPayload } from '../lib/lead';
+import { offer } from '../data/offer';
 import { isTradeId } from '../data/trade-ids';
 import { currentName, getState, setState, subscribe } from './state';
 
@@ -29,6 +30,18 @@ export function initOrder(root: HTMLElement): void {
   const slipName = form.querySelector<HTMLElement>('[data-slip-name]');
   const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
   const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+
+  // The customer can edit or remove this preference before submitting.
+  const care = new URLSearchParams(location.search).get('care');
+  const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+  const plan = offer.care.find(item => item.id === care);
+  if (message && !message.value && care && (care === 'basic' || plan)) {
+    const preference = plan
+      ? (plan.id === 'plus' ? 'Plus' : 'Premium') + ' (€' + plan.monthly + (locale === 'en' ? '/month)' : '/maand)')
+      : (locale === 'en' ? 'Self-managed' : 'Zelf beheren');
+    message.value = (locale === 'en' ? 'Care preference' : 'Onderhoudsvoorkeur') +
+      ' · ' + preference + ' · SP1-ONE-' + care.toUpperCase() + '\n';
+  }
 
   /* Datum van vandaag op de bon. */
   const today = form.querySelector<HTMLTimeElement>('[data-today]');
@@ -175,3 +188,4 @@ export function initOrder(root: HTMLElement): void {
     }
   });
 }
+
