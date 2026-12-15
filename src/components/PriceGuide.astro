@@ -40,6 +40,8 @@ const description = t('Bereken wat een onepager, bedrijfswebsite of webshop kost
           <div id="sp-result" role="status" aria-live="polite"></div>
           <a id="sp-contact" href={order}>{t('Vraag mijn onepager aan','Request my one-page site')}</a>
           <p id="sp-how"></p>
+          <button type="button" id="sp-save" hidden>{t('Bewaar mijn keuzes (.json) ↓','Save my choices (.json) ↓')}</button>
+          <p id="sp-saved" role="status"></p>
         </aside>
       </div>
     </section>
@@ -90,7 +92,21 @@ const description = t('Bereken wat een onepager, bedrijfswebsite of webshop kost
    for(const [k,v] of Object.entries(states[i]))$('[name="'+k+'"]').value=v
    update()
   }
+  // SP1 stores only the numeric choices. Keep this field order stable.
+  function selection(x){
+   if(mode===0)return 'SP1-ONE-'+(x.care===plus?'PLUS':x.care===premium?'PREMIUM':'BASIC')
+   const values=mode===1?[x.pages,x.langs,x.links,x.mins]:
+    [x.product,x.sku,x.visits,x.orders,x.lines,x.peak,x.gb,x.mins,x.migration,x.brand,x.links,x.locations,x.langs,x.b2b,x.priority]
+   const payload=[mode,...values].map(n=>n.toString(36)).join('-').toUpperCase()
+   let sum=0
+   for(const c of payload)sum=(sum*31+c.charCodeAt(0))%1291
+   return 'SP1-'+payload+'-'+sum.toString(36).toUpperCase()
+  }
   function update(){
+   const save=$('#sp-save'),status=$('#sp-saved')
+   save.hidden=true
+   save.onclick=null
+   status.textContent=''
    const out=$('#sp-result'),link=$('#sp-contact')
    const fields=all('#sp-fields input, #sp-fields select')
    states[mode]=Object.fromEntries(fields.map(el=>[el.name,el.value]))
@@ -98,7 +114,7 @@ const description = t('Bereken wat een onepager, bedrijfswebsite of webshop kost
    const bad=fields.find(el=>!el.validity.valid)
    if(bad||x.sku<x.product){
     out.textContent=bad?t('Controleer je invoer bij ','Check ')+bad.parentNode.firstChild.textContent+' ('+bad.min+' – '+bad.max+').':t('Tel bij de varianten ook alle losse producten mee.','Include single items in the variant count.')
-    link.hidden=true;$('#sp-how').textContent=''
+    link.removeAttribute('href');link.hidden=true;$('#sp-how').textContent=''
     return
    }
    let build=one,monthly=x.care,warning=''
@@ -126,9 +142,20 @@ const description = t('Bereken wat een onepager, bedrijfswebsite of webshop kost
    link.hidden=false
    link.textContent=mode?t('Bespreek mijn project ↗','Discuss my project ↗'):t('Vraag mijn onepager aan →','Request my one-page site →')
    const summary=fields.map(el=>el.parentNode.firstChild.textContent+' · '+(el.selectedOptions?.[0]?.textContent||el.value)).join('\n')
-   const msg=t('Hoi Scott,\n\nIk heb de prijswijzer ingevuld voor mijn bedrijf.','Hi Scott,\n\nI used the price guide for my business.')+'\n\n'+routes[mode]+'\n'+summary+'\n'+b+' '+euro(build)+' / '+m+' '+euro(monthly)+'\n\n'+t('Bedrijf en huidige website','Company and current website')+'\n'
-   link.href=mode?'mailto:'+root.dataset.email+'?subject='+encodeURIComponent(routes[mode])+'&body='+encodeURIComponent(msg):root.dataset.order
-   $('#sp-how').textContent=mode?t('Je mailprogramma opent met je keuzes. Jij verstuurt de aanvraag.','Your choices open in your email app. You send the request.'):t('Je gaat naar het aanvraagformulier.','Continue to the request form.')
+   const code=selection(x)
+   save.hidden=false
+   save.onclick=()=>{
+    const file={format:'sp-estimate',code,project:routes[mode],summary,build,monthly,currency:'EUR'}
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}))
+    a.download='Scott-Prins-'+['onepager','website','webshop'][mode]+'.json'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+    status.textContent=t('Download gestart. Je kunt dit bestand met Scott delen.','Download started. You can share this file with Scott.')
+   }
+   const msg=t('Hoi Scott,\n\nIk heb de prijswijzer ingevuld voor mijn bedrijf.','Hi Scott,\n\nI used the price guide for my business.')+'\n\n'+routes[mode]+'\n'+summary+'\n'+code+'\n'+b+' '+euro(build)+' / '+m+' '+euro(monthly)+'\n\n'+t('Bedrijf en huidige website','Company and current website')+'\n'
+   link.href=mode?'mailto:'+root.dataset.email+'?subject='+encodeURIComponent(routes[mode])+'&body='+encodeURIComponent(msg):root.dataset.order.replace('#bestellen','?care='+code.slice(8).toLowerCase()+'#bestellen')
+   $('#sp-how').textContent=mode?t('Je mailprogramma opent met je keuzes. Jij verstuurt de aanvraag.','Your choices open in your email app. You send the request.'):t('Je onderhoudskeuze staat straks in het bericht. Je kunt die nog wijzigen.','Your care preference will be in the message. You can still edit it.')
   }
   all('[data-kind]').forEach((a,i)=>a.onclick=()=>choose(i))
   all('[data-example]').forEach((a,i)=>a.onclick=()=>{
@@ -173,6 +200,8 @@ const description = t('Bereken wat een onepager, bedrijfswebsite of webshop kost
 #sp-guide #sp-contact{display:block;text-align:center;background:#4f46e5;color:white;font-weight:650;font-size:17px;padding:.95rem .6rem;border-radius:8px;text-decoration:none}
 #sp-guide #sp-contact[hidden]{display:none}
 #sp-guide #sp-contact:hover{background:#4338ca}
+#sp-guide #sp-save{color:#4338ca;display:block;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:12px 0 0;font-size:15px}
+#sp-guide #sp-save[hidden],#sp-guide #sp-saved:empty{display:none}
 #sp-guide #sp-how{font-size:13px;margin:12px 0 0}
 #sp-guide [data-example]{font-size:14px;color:#faf8f4;border:1px solid #595b64;background:none;padding:10px 12px;margin:0 4px 8px 0;border-radius:30px}
 #sp-guide [data-example]:hover{background:#272547}
