@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteNav from './SiteNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import { site } from '../data/site';
+import { offer } from '../data/offer';
+import { toLocale, altPath } from '../data/content';
+import { url } from '../lib/url';
+const lang = toLocale(Astro.currentLocale);
+const t = (nl: string, en: string) => lang === 'en' ? en : nl;
+const order = url(altPath('/', lang)) + '#bestellen';
+const title = t('Prijswijzer voor websites en webshops', 'Website and online store pricing') + ' | Scott Prins';
+const description = t('Bereken wat een onepager, bedrijfswebsite of webshop kost. Bekijk de bouwprijs, het maandbedrag en je eerste jaar.', 'Estimate the cost of a website or store, including setup, monthly support and your first year.');
+---
+<Base path="/prijswijzer/" title={title} description={description}>
+  <SiteNav home={false} />
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="sp-guide" data-estimate lang={lang} data-days={offer.deliveryDays} data-rounds={offer.revisionRounds} data-one={offer.price} data-plus={offer.care[0].monthly} data-premium={offer.care[1].monthly} data-email={site.email} data-order={order}>
+      <div class="sp-kicker">{t('Prijswijzer voor ondernemers','Pricing for businesses')}</div>
+      <h1>{t('Wat kost','What will')} <em>{t('mijn site?', 'my site cost?')}</em></h1>
+      <div class="sp-routes" role="group" aria-label={t('Type project','Project type')}>
+        <button type="button" data-kind aria-pressed="true"><small>01</small><span>{t('Onepager','One-page site')}</span></button>
+        <button type="button" data-kind aria-pressed="false"><small>02</small><span>{t('Bedrijfswebsite','Business site')}</span></button>
+        <button type="button" data-kind aria-pressed="false"><small>03</small><span>{t('Webshop','Online store')}</span></button>
+      </div>
+      <div class="sp-grid">
+        <div>
+          <p id="sp-details"></p>
+          <div id="sp-examples" hidden>
+            <button type="button" data-example>{t('Veel producten','Large catalogue')}</button>
+            <button type="button" data-example>{t('Veel orders','Many orders')}</button>
+            <button type="button" data-example>{t('Grote orders','Bulk orders')}</button>
+            <p>{t('Probeer een voorbeeld of vul je eigen cijfers in. Honderd gelijke shirts zijn één orderregel. Vijf maten zijn vijf regels.','Try a sample or enter your numbers. One hundred identical shirts are one line. Five sizes make five lines.')}</p>
+          </div>
+          <div id="sp-fields"></div>
+          <p class="sp-note">{t('Alle bedragen zijn exclusief btw. Je krijgt vooraf een offerte. Domeinkosten zijn apart.','Prices exclude VAT. I will confirm your quote before work starts. Domains cost extra.')}</p>
+          <noscript><a href={order}>{t('Vraag een offerte aan','Request a quote')}</a></noscript>
+        </div>
+        <aside aria-label={t('Prijsindicatie','Estimate')}>
+          <div id="sp-result" role="status" aria-live="polite"></div>
+          <a id="sp-contact" href={order}>{t('Vraag mijn onepager aan','Request my one-page site')}</a>
+          <p id="sp-how"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <SiteFooter home={false} />
+</Base>
+<script>
+  import { initPage } from '../scripts/page';
+  initPage();
+</script>
+<script is:inline>
+(()=>{
+  const root=document.querySelector('[data-estimate]')
+  if (!root) return
+  const en=root.lang==='en', t=(nl,uk)=>en?uk:nl
+  const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)]
+  const euro=n=>new Intl.NumberFormat(en?'en-IE':'nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n)
+  const one=Number(root.dataset.one), plus=Number(root.dataset.plus), premium=Number(root.dataset.premium)
+  const routes=[t('Onepager','One-page site'),t('Bedrijfswebsite','Business site'),t('Webshop','Online store')]
+  const leads=[
+    t('Eén pagina met je aanbod, je verhaal en een duidelijke manier om je te bereiken. Ontwerp, teksten, hosting en '+root.dataset.rounds+' feedbackrondes zijn inbegrepen.','One page for your offer, your story and a clear way to reach you. Design, copy, hosting and '+root.dataset.rounds+' review rounds included.'),
+    t('Voor wie meerdere diensten of vestigingen heeft. Inclusief eigen ontwerp, navigatie, contact en tot vijf pagina’s met aangeleverde inhoud.','For multiple services or locations. Includes custom design, navigation, contact and up to five pages using your content.'),
+    t('Van productkeuze tot retour. Ik ontwerp je winkel, regel de overstap en test het afrekenen met je. Jij beheert je assortiment en orders.','From product selection to returns. I design your store, handle migration and test checkout with you. You manage products and orders.')]
+  const care=['care',t('Onderhoud','Care'),[[0,t('Zelf beheren','Self-managed')],[plus,'Plus · '+euro(plus)],[premium,'Premium · '+euro(premium)]]]
+  const opts=[
+   [care],
+   [['pages',t('Pagina’s','Pages'),5,2,100],['langs',t('Talen','Languages'),1,1,25],['links',t('Externe koppelingen','Integrations'),0,0,50],['mins',t('Wijzigingen per maand (min.)','Monthly changes (min.)'),0,0,4800]],
+   [['product',t('Producten','Products'),250,0,2000000],['sku',t('Artikelen incl. varianten','Items incl. variants'),250,0,5000000],
+   ['visits',t('Bezoekers per maand','Monthly visitors'),5000,0,100000000],['orders',t('Orders per maand','Monthly orders'),100,0,10000000],
+   ['lines',t('Regels per order','Lines per order'),2,1,10000],['peak',t('Orders in het drukste uur','Peak orders per hour'),5,0,100000],
+   ['gb',t('Opslag (GB)','Storage (GB)'),30,1,50000],['mins',t('Wijzigingen per maand (min.)','Monthly changes (min.)'),0,0,4800],
+   ['migration',t('Overstap','Migration'),[[0,t('Nieuwe winkel','New store')],[1,t('Bestaande winkel','Existing store')],[2,t('Meerdere bronnen','Multiple sources')]]],
+   ['brand',t('Ontwerp','Design'),[[1,t('Eigen ontwerp','Custom design')],[0,t('Bestaande huisstijl','Existing brand')],[2,t('Ook nieuwe huisstijl','New branding')]]],
+   ['links',t('Extra koppelingen','Extra integrations'),0,0,100],['locations',t('Voorraadlocaties','Stock locations'),1,1,100],
+   ['langs',t('Talen','Languages'),1,1,50],['b2b',t('Klantprijzen','Pricing'),[[0,t('Vaste prijzen','Standard prices')],[1,t('Ook zakelijke prijsafspraken','Negotiated B2B rates')]]],
+   ['priority',t('Hulp op werkdagen','Weekday support'),[[0,t('Normaal','Standard')],[1,t('Voorrang','Priority')]]]]]
+  let mode=0
+  const states=[{},{},{}]
+  const choose=i=>{
+   mode=i
+   all('[data-kind]').forEach((a,j)=>a.setAttribute('aria-pressed',String(i===j)))
+   $('#sp-details').textContent=leads[i]
+   $('#sp-examples').hidden=i!==2
+   $('#sp-fields').innerHTML=opts[i].map(([key,title,value,min,max])=>{
+    const ctrl=Array.isArray(value)?'<select name="'+key+'">'+value.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>':'<input name="'+key+'" min="'+min+'" max="'+max+'" type="number" inputmode="numeric" required step="1" value="'+value+'">'
+    return '<label>'+title+ctrl+'</label>'
+   }).join('')
+   for(const [k,v] of Object.entries(states[i]))$('[name="'+k+'"]').value=v
+   update()
+  }
+  function update(){
+   const out=$('#sp-result'),link=$('#sp-contact')
+   const fields=all('#sp-fields input, #sp-fields select')
+   states[mode]=Object.fromEntries(fields.map(el=>[el.name,el.value]))
+   const x=Object.fromEntries(fields.map(el=>[el.name,Number(el.value)]))
+   const bad=fields.find(el=>!el.validity.valid)
+   if(bad||x.sku<x.product){
+    out.textContent=bad?t('Controleer je invoer bij ','Check ')+bad.parentNode.firstChild.textContent+' ('+bad.min+' – '+bad.max+').':t('Tel bij de varianten ook alle losse producten mee.','Include single items in the variant count.')
+    link.hidden=true;$('#sp-how').textContent=''
+    return
+   }
+   let build=one,monthly=x.care,warning=''
+   if(mode===1){
+    build=1500+175*Math.max(0,x.pages-5)+350*(x.langs-1)+750*x.links
+    monthly=35+10*x.links+5*(x.langs-1)+Math.ceil(x.mins*7/6/5)*5
+    warning=t('Inclusief hosting en technisch beheer. Vertalingen en licenties apart.','Hosting and technical care included. Translations and licences are separate.')
+   }
+   if(mode===2){
+    const lines=x.orders*x.lines,medium=x.sku>750||x.visits>10000||x.orders>250||lines>3000||x.peak>20
+    const large=x.sku>12000||x.visits>60000||x.orders>1500||lines>20000||x.peak>75
+    const step=(v,base,by)=>Math.max(0,Math.ceil((v-base)/by))
+    const project=4500+[0,720,2340][x.brand]+[0,1260,3240][x.migration]+(x.sku>12000?3780:x.sku>750?1440:0)+(large?2520:medium?1260:0)+1440*x.links+720*(x.locations-1)+900*(x.langs-1)+2340*x.b2b
+    build=Math.ceil(project/50)*50
+    const service=3*step(x.sku,750,5000)+3*step(x.visits,10000,20000)+4*step(x.orders,250,500)+5*step(lines,3000,5000)+10*x.links+5*(x.locations-1)+3*(x.langs-1)+30*x.priority
+    const volume=(x.gb*.0185+x.visits*.0000072+x.orders*.0004+Math.max(.01,x.sku/80000)*4.5)*(1.1/1.0754)
+    const basis=large?264.5854802306119:medium?123.02868023061188:107.62868023061188
+    monthly=Math.ceil((basis+volume+service+x.mins)/4.3)*5
+    warning=lines.toLocaleString(en?'en-IE':'nl-NL')+t(' orderregels per maand. Inclusief hosting, updates en back-ups. Betalingen, verzending, mailboxen en externe licenties apart.',' order lines per month. Hosting, updates and backups included. Payments, shipping, email and licences are separate.')
+    if(x.peak>150||lines>75000||x.sku>75000||x.visits>150000||x.orders>3000||x.migration===2||x.links||x.b2b||x.orders>x.visits||x.peak>x.orders)warning+=' '+t('Eerst samen de gegevens en techniek controleren.','We need to verify your data and requirements first.')
+   }
+   if(!mode)warning=t('Binnen '+root.dataset.days+' werkdagen nadat je materiaal compleet is. Je betaalt zelf je domeinnaam. Onderhoud is optioneel.',root.dataset.days+' working days after all materials arrive. You pay for your domain. Care is optional.')
+   const b=t('Eenmalig','Once'),m=t('Per maand','Monthly')
+   out.innerHTML='<small>'+b+'</small><strong>'+euro(build)+'</strong><div>'+m+' <b>'+euro(monthly)+'</b></div><div>'+t('Eerste jaar','First year')+' <b>'+euro(build+12*monthly)+'</b></div><p>'+warning+'</p>'
+   link.hidden=false
+   link.textContent=mode?t('Bespreek mijn project ↗','Discuss my project ↗'):t('Vraag mijn onepager aan →','Request my one-page site →')
+   const summary=fields.map(el=>el.parentNode.firstChild.textContent+' · '+(el.selectedOptions?.[0]?.textContent||el.value)).join('\n')
+   const msg=t('Hoi Scott,\n\nIk heb de prijswijzer ingevuld voor mijn bedrijf.','Hi Scott,\n\nI used the price guide for my business.')+'\n\n'+routes[mode]+'\n'+summary+'\n'+b+' '+euro(build)+' / '+m+' '+euro(monthly)+'\n\n'+t('Bedrijf en huidige website','Company and current website')+'\n'
+   link.href=mode?'mailto:'+root.dataset.email+'?subject='+encodeURIComponent(routes[mode])+'&body='+encodeURIComponent(msg):root.dataset.order
+   $('#sp-how').textContent=mode?t('Je mailprogramma opent met je keuzes. Jij verstuurt de aanvraag.','Your choices open in your email app. You send the request.'):t('Je gaat naar het aanvraagformulier.','Continue to the request form.')
+  }
+  all('[data-kind]').forEach((a,i)=>a.onclick=()=>choose(i))
+  all('[data-example]').forEach((a,i)=>a.onclick=()=>{
+   const p=[[4000,4000,4000,100,2,5],[4000,4000,4000,1200,2,30],[4000,4000,4000,1200,12,30]][i]
+   states[2]={...states[2],...Object.fromEntries(['product','sku','visits','orders','lines','peak'].map((k,j)=>[k,p[j]])),migration:1,gb:140}
+   choose(2)
+  })
+  $('#sp-fields').oninput=update
+  choose(location.hash==='#webshop'?2:location.hash==='#bedrijf'?1:0)
+})()
+
+</script>
+<style is:global>
+#sp-guide{padding-block:clamp(7.5rem,10vw,10rem) 6rem;color:#faf8f4;font-family:Archivo,Arial,sans-serif}
+#sp-guide [hidden]{display:none}
+#sp-guide *{box-sizing:border-box}
+#sp-guide .sp-kicker,#sp-guide small{font:500 12px/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+#sp-guide .sp-kicker{display:flex;gap:12px;align-items:center;color:#c3c9d2}
+#sp-guide .sp-kicker:before{content:'';height:9px;width:9px;background:#8b85ff;border-radius:100%}
+#sp-guide h1{font-size:clamp(3rem,7.6vw,7.4rem);line-height:1;letter-spacing:-.065em;font-weight:720;font-stretch:104%;margin:1rem 0 2.8rem}
+#sp-guide h1 em{font:italic 1.05em/1 'Instrument Serif',Georgia,serif;letter-spacing:-.047em;color:#a8a4ff}
+#sp-guide button,#sp-guide input,#sp-guide select{font:inherit;cursor:pointer}
+#sp-guide :is(button,input,select,a):focus-visible{outline:3px solid #afaaff;outline-offset:4px}
+#sp-guide .sp-routes{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 2.2rem}
+#sp-guide [data-kind]{text-align:left;background:transparent;color:#c3c9d2;border:0;border-top:2px solid #373b43;padding:1.2rem 0;transition:border-color .15s,color .15s}
+#sp-guide [data-kind] span{display:block;font-size:clamp(1.3rem,2.4vw,2.3rem);font-weight:620;letter-spacing:-.04em}
+#sp-guide [data-kind][aria-pressed=true],#sp-guide [data-kind]:hover{border-color:#8b85ff;color:#fff}
+#sp-guide [aria-pressed=true] small{color:#a8a4ff}
+#sp-guide [aria-pressed=true] span:after{content:' ↓';color:#a8a4ff}
+#sp-guide .sp-grid{display:grid;grid-template-columns:1.42fr 1fr;gap:8%;align-items:start}
+#sp-guide #sp-details{font-size:clamp(1.28rem,2vw,1.9rem);line-height:1.36;letter-spacing:-.02em;max-width:37ch;margin:0 0 1.6rem}
+#sp-guide #sp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+#sp-guide label{font-size:15px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;color:#c3c9d2}
+#sp-guide label:only-child{grid-column:1/-1}
+#sp-guide input,#sp-guide select{font-size:17px;border-radius:7px;min-width:0;width:100%;padding:.85rem;color:white;background:#161b22;border:1px solid #39414e;color-scheme:dark;min-height:50px}
+#sp-guide input{cursor:text}
+#sp-guide aside{background:#faf8f4;color:#0b0e11;padding:clamp(1.35rem,3vw,2.5rem);border-radius:14px;position:sticky;top:6rem}
+#sp-guide #sp-result strong{display:block;letter-spacing:-.075em;font-weight:750;font-size:clamp(3.5rem,5.6vw,5.25rem);line-height:1.16;margin-bottom:1.1rem;overflow-wrap:anywhere}
+#sp-guide #sp-result div{border-top:1px solid #d5d4ce;padding:.72rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#sp-guide aside p,#sp-guide #sp-examples p,#sp-guide .sp-note{font-size:15px;line-height:1.5;margin:1.1rem 0;color:#505760}
+#sp-guide .sp-note,#sp-guide #sp-examples p{color:#c3c9d2}
+#sp-guide #sp-contact{display:block;text-align:center;background:#4f46e5;color:white;font-weight:650;font-size:17px;padding:.95rem .6rem;border-radius:8px;text-decoration:none}
+#sp-guide #sp-contact[hidden]{display:none}
+#sp-guide #sp-contact:hover{background:#4338ca}
+#sp-guide #sp-how{font-size:13px;margin:12px 0 0}
+#sp-guide [data-example]{font-size:14px;color:#faf8f4;border:1px solid #595b64;background:none;padding:10px 12px;margin:0 4px 8px 0;border-radius:30px}
+#sp-guide [data-example]:hover{background:#272547}
+@media(max-width:780px){
+#sp-guide .sp-grid{grid-template-columns:1fr;gap:1.2rem}
+#sp-guide h1{margin-bottom:1.75rem}
+#sp-guide .sp-routes{grid-template-columns:1fr;margin-bottom:1.2rem}
+#sp-guide [data-kind]{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+#sp-guide #sp-fields{gap:.9rem}
+#sp-guide aside{position:static}
+#sp-guide #sp-details{font-size:1.2rem}
+}
+@media(max-width:360px){#sp-guide #sp-fields{grid-template-columns:1fr}}
+
+</style>
