@@ -29,9 +29,9 @@ export function initCompare(root: HTMLElement): void {
   if (!stage || !after || !range) return;
   const exampleBase = root.dataset.exampleBase ?? '/voorbeeld/';
 
-  /* De voorbeeldsites zijn getekend op 1280 of 390 px en schalen mee. */
+  /* De voorbeeldsites zijn getekend op 1280 px (telefoon: 960) en schalen mee. */
   const measure = () => {
-    const virtual = root.clientWidth < 640 ? 390 : 1280;
+    const virtual = root.clientWidth < 640 ? 960 : 1280;
     stage.style.setProperty('--s-js', String(stage.clientWidth / virtual));
   };
   measure();
@@ -90,8 +90,8 @@ export function initCompare(root: HTMLElement): void {
     down = true;
     moved = false;
     startX = e.clientX;
-    touched();
     if (e.pointerType === 'mouse') {
+      touched();
       e.preventDefault();
       stage.setPointerCapture(e.pointerId);
       moved = true;
@@ -102,11 +102,15 @@ export function initCompare(root: HTMLElement): void {
     if (!down) return;
     /* Een duim die alleen scrolt, verplaatst de lijn niet. */
     if (!moved && Math.abs(e.clientX - startX) < 6) return;
+    if (!moved) touched();
     moved = true;
     set(at(e.clientX));
   });
   stage.addEventListener('pointerup', (e) => {
-    if (down && !moved) glide(at(e.clientX), 450);
+    if (down && !moved) {
+      touched();
+      glide(at(e.clientX), 450);
+    }
     down = false;
   });
   stage.addEventListener('pointercancel', () => {

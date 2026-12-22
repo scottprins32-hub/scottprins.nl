@@ -22,7 +22,7 @@ export function reveals(root: ParentNode = document): void {
     return;
   }
 
-  const watch = (els: HTMLElement[], bottom: string) => {
+  const watch = (els: HTMLElement[], bottom: string, threshold = 0) => {
     const io = new IntersectionObserver(
       (entries) => {
         let n = 0;
@@ -36,13 +36,16 @@ export function reveals(root: ParentNode = document): void {
           io.unobserve(el);
         }
       },
-      { rootMargin: `1000000px 0px ${bottom} 0px` },
+      { rootMargin: `1000000px 0px ${bottom} 0px`, threshold },
     );
     els.forEach((el) => io.observe(el));
   };
   /* De footer staat onderaan: die haalt een marge misschien nooit. */
   const inFooter = (el: HTMLElement) => el.closest('footer') !== null;
-  watch(all.filter((el) => !inFooter(el)), '-8%');
+  /* De schuif veegt pas als je er echt iets van ziet. */
+  const inSlider = (el: HTMLElement) => el.dataset.reveal === 'compare';
+  watch(all.filter((el) => !inFooter(el) && !inSlider(el)), '-8%');
+  watch(all.filter(inSlider), '0px', 0.4);
   watch(all.filter(inFooter), '0px');
 
   /* Met de tab-toets kun je verder springen dan je scrolt. */

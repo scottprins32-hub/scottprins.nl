@@ -38,7 +38,6 @@ export default function Upgrade({ trade, id = 'upgrade' }) {
       id={id}
       role="region"
       aria-label={d.regionLabel}
-      data-reveal="compare"
       data-trade={start}
       data-preset={trade}
       data-example-base={exampleBase}
@@ -76,7 +75,7 @@ export default function Upgrade({ trade, id = 'upgrade' }) {
         </label>
       </div>
 
-      <div className="stage" id={`${id}-stage`} role="tabpanel" aria-labelledby={`${id}-tab-${start}`} data-stage="">
+      <div className="stage" data-reveal="compare" id={`${id}-stage`} role="tabpanel" aria-labelledby={`${id}-tab-${start}`} data-stage="">
         <div className="layer layer-before" data-layer="before" aria-hidden="true" inert="">
           <div className="vp">
             {TRADE_IDS.map((tid) => (

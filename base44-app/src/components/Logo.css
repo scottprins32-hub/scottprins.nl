@@ -1,6 +1,8 @@
 .logo {
   display: block;
   width: auto;
+  /* Op halve pixels snijdt de rand anders een haar van de letters af. */
+  overflow: visible;
   height: 1.5rem;
 }
 .logo-dot {
