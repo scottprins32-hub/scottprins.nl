@@ -317,7 +317,7 @@ const process = {
     {
       title: 'Go-ahead and a call',
       when: 'Day 1',
-      text: 'You pay the first half. Half an hour on the phone: what do you sell, to whom, and what should your site achieve?',
+      text: 'You say yes by email or WhatsApp. You get the invoice for the first half and a short checklist of what I need, and we talk about your business for half an hour.',
     },
     {
       title: 'Build and refine',
@@ -382,6 +382,14 @@ const faq = {
     {
       q: 'I don’t have good copy or photos. Can we still do this?',
       a: 'Yes, and that is the rule rather than the exception. I write the copy from one half-hour phone call: you tell me about your business, I turn it into the page, you read it through. Photos from a modern phone are often good enough; otherwise I find decent royalty-free images or recommend a photographer near you.',
+    },
+    {
+      q: 'Is it cheaper if I need less?',
+      a: `No, the price is fixed: ${PRICE} for everyone. That way you know exactly where you stand up front. If you don’t need everything, the attention goes to what you do want.`,
+    },
+    {
+      q: 'What do I need to send you, and how?',
+      a: 'After your go-ahead you get a short checklist: your logo if you have one, photos, your offer with prices, your opening hours and contact details, and your domain name if you already have one. You send it by WhatsApp or email. If something is missing, we sort it out on our call.',
     },
     {
       q: 'How quickly am I live?',

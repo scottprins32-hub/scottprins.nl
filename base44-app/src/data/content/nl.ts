@@ -316,7 +316,7 @@ const process = {
     {
       title: 'Akkoord en een gesprek',
       when: 'Dag 1',
-      text: 'Je betaalt de eerste helft. Een half uur aan de telefoon: wat verkoop je, aan wie, en wat moet je site opleveren?',
+      text: 'Je zegt ja per mail of app. Je krijgt de factuur voor de eerste helft en een korte checklist van wat ik nodig heb, en we bellen een half uur over je zaak.',
     },
     {
       title: 'Bouwen en bijsturen',
@@ -381,6 +381,14 @@ const faq = {
     {
       q: 'Ik heb geen goede teksten of foto’s. Kan het dan wel?',
       a: 'Ja, en dat is eerder regel dan uitzondering. De teksten schrijf ik op basis van één telefoongesprek van een half uur: jij vertelt over je zaak, ik maak er de pagina van, jij leest hem na. Foto’s met een moderne telefoon zijn vaak goed genoeg; anders zoek ik nette rechtenvrije beelden of raad ik een fotograaf bij jou in de buurt aan.',
+    },
+    {
+      q: 'Kan het goedkoper als ik minder nodig heb?',
+      a: `Nee, de prijs staat vast: ${PRIJS} voor iedereen. Zo weet je vooraf precies waar je aan toe bent. Heb je niet alles nodig, dan gaat de aandacht naar wat je wel wilt.`,
+    },
+    {
+      q: 'Wat moet ik aanleveren, en hoe?',
+      a: 'Na je akkoord krijg je een korte checklist: je logo als je dat hebt, foto’s, je aanbod met prijzen, je openingstijden en contactgegevens, en je domeinnaam als je die al hebt. Je stuurt het via WhatsApp of mail. Mist er iets, dan lossen we dat op in ons gesprek.',
     },
     {
       q: 'Hoe snel sta ik live?',
