@@ -63,6 +63,20 @@ export function reveals(root: ParentNode = document): void {
   watch(all.filter(inSlider), '0px', 0.4);
   watch(all.filter(inFooter), '0px');
 
+  /* Achter een dicht gordijn denkt de browser dat een foto nog niet nodig
+     is. Dus zelf laden zodra hij in de buurt komt: nooit een leeg vak. */
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        near.unobserve(entry.target);
+        entry.target.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+      }
+    },
+    { rootMargin: '1400px 0px' },
+  );
+  all.filter((el) => el.dataset.reveal === 'curtain').forEach((el) => near.observe(el));
+
   /* Met de tab-toets kun je verder springen dan je scrolt. */
   document.addEventListener('focusin', (e) => {
     let el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-reveal]');
