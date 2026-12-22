@@ -105,6 +105,13 @@
 }
 
 /* ---------------------------------------------------- het scherm -- */
+/* De stand van de schuif, als echt percentage: dan kan hij ook bewegen, en
+   lopen de lijn en de bijgesneden site altijd precies gelijk. */
+@property --pos {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 52%;
+}
 .stage {
   --pos: 52%;
   position: relative;
@@ -244,20 +251,9 @@
 
 /* Bij het laden: één keer vegen van oud naar nieuw, en de greep klopt drie
    keer. De eerste aanraking stopt dat meteen. */
-@keyframes compare-clip {
+@keyframes compare-sweep {
   from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 0 52%);
-  }
-}
-@keyframes compare-bar {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(52%);
+    --pos: 100%;
   }
 }
 @keyframes compare-ring {
@@ -271,17 +267,11 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .js .device:not([data-in]):not([data-touched]) .layer-after {
-    clip-path: inset(0 0 0 100%);
+  .js .device:not([data-in]):not([data-touched]) .stage {
+    --pos: 100% !important;
   }
-  .js .device:not([data-in]):not([data-touched]) .stage-bar {
-    transform: translateX(100%);
-  }
-  .device[data-in]:not([data-touched]) .layer-after {
-    animation: compare-clip 1.5s var(--ease-inout) 0.6s backwards;
-  }
-  .device[data-in]:not([data-touched]) .stage-bar {
-    animation: compare-bar 1.5s var(--ease-inout) 0.6s backwards;
+  .device[data-in]:not([data-touched]) .stage {
+    animation: compare-sweep 1.5s var(--ease-inout) 0.6s backwards;
   }
   .device[data-in]:not([data-touched]) .stage-ring {
     animation: compare-ring 1.6s ease-out 2.5s 3;
