@@ -21,7 +21,7 @@ await page.setContent(`<style>
 ${font('Besley', 'Besley-Regular.woff2')}${font('Besley', 'Besley-Italic.woff2', 'italic')}${font('Hanken Grotesk', 'HankenGrotesk-Variable.woff2')}
 body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between;background:#faf8f4;color:#0b0e11}
 svg{height:46px;width:auto;align-self:flex-start}
-h1{margin:0;font:400 124px/1.02 Besley;letter-spacing:-.025em}
+h1{margin:0;font:400 122px/1.1 Besley;letter-spacing:-.025em}
 h1 b{color:#4f46e5;font-weight:400}
 p{margin:0;padding-top:28px;border-top:2px solid #0b0e11;display:flex;justify-content:space-between;font:500 31px/1.2 'Hanken Grotesk'}
 </style>${logo}<h1>Onder je website zit een <em>betere</em><b>.</b></h1><p><span>Ik bouw hem voor € ${price}</span><span>scottprins.nl</span></p>`);

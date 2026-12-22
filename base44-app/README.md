@@ -6,7 +6,10 @@ Dezelfde site als de Astro-versie in de map erboven, nu als Base44-app: Vite + R
 
 - **Elke pagina laadt opnieuw.** Links zijn gewone `<a href>`, geen client-side navigatie. React Router kiest alleen welke pagina er komt (`src/App.jsx`). Zo starten de animaties altijd op een verse pagina, net als op de statische site.
 - **Teksten** staan in `src/data/content/` (nl.ts is leidend, en.ts volgt; `content.test.ts` bewaakt de pariteit). Prijs en termijnen in `src/data/offer.ts`, bedrijfsgegevens in `src/data/site.ts`.
-- **Interactie** (upgrade-ding, 50 ms-test, bestelbon, navigatie) zit in `src/scripts/`, gewone browsercode die elk onderdeel na het tekenen start (`useEffect`). React tekent die stukken één keer en laat ze daarna met rust, zodat de scripts de DOM zelf mogen bijwerken.
+- **Interactie** (de schuif, bestelbon, navigatie) zit in `src/scripts/`, gewone browsercode die elk onderdeel na het tekenen start (`useEffect`). React tekent die stukken één keer en laat ze daarna met rust, zodat de scripts de DOM zelf mogen bijwerken.
+- **Beweging** is CSS (`global.css`), zonder animatiebibliotheek. Zet `data-reveal="up"` (of `title`, `step`, `curtain`, `slip`) op een blok en `src/scripts/reveal.ts` laat het binnenkomen als het in beeld is. Koppen gaan via `<Words>`; eindigt de kop op een punt, dan wordt die indigo. Bij "minder beweging" staat alles er meteen.
+- **Letters:** Besley (naam en koppen) en Hanken Grotesk (de rest), zelf gehost in `public/fonts/`. De voorbeeldsites hebben eigen letters, in `src/styles/sites.css`.
+- **Logo:** `scripts/make-logo.py` tekent het woordmerk, het monogram en de favicon uit Besley; losse bestanden staan in `src/assets/logo/`. `scripts/make-og.mjs` maakt het deelplaatje.
 - **Stijl:** `src/styles/global.css` (tokens, Tailwind v4) en `src/styles/sites.css` (de voorbeeldsites); elk onderdeel heeft een eigen `.css` naast de `.jsx`.
 - **Head per pagina:** `src/lib/head.js` zet titel, beschrijving, canonical, hreflang en structured data. `index.html` bevat die van de Nederlandse homepage, voor wie geen JavaScript draait.
 - **Beelden:** `npm run images` maakt de WebP-versies in `src/assets/gen/` (nodig als er een foto bijkomt of wijzigt). `<Img name="scott" sizes="…">` zet srcset en afmetingen.
