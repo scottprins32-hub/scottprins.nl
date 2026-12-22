@@ -257,8 +257,16 @@
   min-height: 2.75rem;
 }
 
-/* Bij het laden: één keer vegen van oud naar nieuw, en de greep klopt drie
-   keer. De eerste aanraking stopt dat meteen. */
+/* De punt uit de kop wordt de greep (scripts/punt.ts), trekt de nieuwe site
+   één keer open en klopt twee keer. De eerste aanraking stopt dat meteen. */
+@keyframes stage-tilt {
+  from {
+    transform: perspective(1400px) rotateX(14deg) scale(0.93);
+  }
+  to {
+    transform: perspective(1400px) rotateX(0) scale(1);
+  }
+}
 @keyframes compare-sweep {
   from {
     --pos: 100%;
@@ -275,16 +283,56 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .js .device:not([data-touched]) .stage:not([data-in]) {
+  .js .device:not([data-touched]):not([data-go]) .stage {
     --pos: 100% !important;
   }
-  .device:not([data-touched]) .stage[data-in] {
-    animation: compare-sweep 1.5s var(--ease-inout) 0.6s backwards;
+  .js .device:not([data-touched]):not([data-go]) .stage-handle {
+    transform: scale(0);
   }
-  .device:not([data-touched]) .stage[data-in] .stage-ring {
-    animation: compare-ring 1.6s ease-out 2.5s 3;
+  .device[data-go]:not([data-touched]) .stage {
+    animation: compare-sweep 1.5s var(--ease-inout) backwards;
+  }
+  .device[data-go]:not([data-touched]) .stage-ring {
+    animation: compare-ring 1.6s ease-out 1.6s 2;
+  }
+  .stage-handle {
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .stage:active .stage-handle {
+    transform: scale(0.86);
+  }
+  /* Het scherm kantelt overeind terwijl het binnenkomt. */
+  @supports (animation-timeline: view()) {
+    .stage-tilt {
+      transform-origin: 50% 100%;
+      animation: stage-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
   }
   .device-tab::after {
     transition: transform 0.35s var(--ease-out);
   }
+}
+
+/* De vliegende punt, los boven de pagina. */
+.punt-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: clip;
+  pointer-events: none;
+}
+.punt-layer > span,
+.punt-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.punt-ball {
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border-radius: 50%;
+  background: var(--color-indigo);
 }

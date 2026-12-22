@@ -16,7 +16,7 @@ export default function Hero() {
         <p className="label hero-label" data-reveal="up">
           {hero.label}
         </p>
-        <h1 id="hero-title" className="display hero-title" data-reveal="title">
+        <h1 id="hero-title" className="display hero-title" data-reveal="title" data-punt="">
           <Words text={hero.titleStart} accent={hero.titleAccent} end={hero.titleEnd} />
         </h1>
         <div className="hero-side">

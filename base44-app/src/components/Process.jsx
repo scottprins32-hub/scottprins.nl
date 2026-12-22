@@ -1,4 +1,4 @@
-/** Werkwijze: vijf stappen. De lijn boven elke stap tekent zich. */
+/** Werkwijze: vijf stappen. De punt loopt de lijn af, dag voor dag. */
 import { useT } from '@/lib/locale';
 import Words from './Words';
 import './Process.css';
@@ -15,8 +15,8 @@ export default function Process() {
           <Words text={process.title} />
         </h2>
         <ol className="process-steps">
-          {process.steps.map((step) => (
-            <li className="process-step" data-reveal="step" key={step.title}>
+          {process.steps.map((step, i) => (
+            <li className="process-step" data-reveal="step" style={{ '--n': i }} key={step.title}>
               <span className="ln" aria-hidden="true" />
               <p className="process-when">{step.when}</p>
               <h3>{step.title}</h3>

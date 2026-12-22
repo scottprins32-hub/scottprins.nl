@@ -75,42 +75,51 @@ export default function Upgrade({ trade, id = 'upgrade' }) {
         </label>
       </div>
 
-      <div className="stage" data-reveal="compare" id={`${id}-stage`} role="tabpanel" aria-labelledby={`${id}-tab-${start}`} data-stage="">
-        <div className="layer layer-before" data-layer="before" aria-hidden="true" inert="">
-          <div className="vp">
-            {TRADE_IDS.map((tid) => (
-              <div className="site" data-site={tid} hidden={tid !== start} key={tid}>
-                <SiteBefore trade={tid} name={SAMPLE_NAMES[tid]} eager={tid === start} />
-              </div>
-            ))}
+      <div className="stage-tilt">
+        <div
+          className="stage"
+          data-reveal="compare"
+          id={`${id}-stage`}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${start}`}
+          data-stage=""
+        >
+          <div className="layer layer-before" data-layer="before" aria-hidden="true" inert="">
+            <div className="vp">
+              {TRADE_IDS.map((tid) => (
+                <div className="site" data-site={tid} hidden={tid !== start} key={tid}>
+                  <SiteBefore trade={tid} name={SAMPLE_NAMES[tid]} eager={tid === start} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="layer layer-after" data-layer="after" aria-hidden="true" inert="">
-          <div className="vp">
-            {TRADE_IDS.map((tid) => (
-              <div className="site" data-site={tid} hidden={tid !== start} key={tid}>
-                <SiteAfter trade={tid} name={SAMPLE_NAMES[tid]} eager={tid === start} />
-              </div>
-            ))}
+          <div className="layer layer-after" data-layer="after" aria-hidden="true" inert="">
+            <div className="vp">
+              {TRADE_IDS.map((tid) => (
+                <div className="site" data-site={tid} hidden={tid !== start} key={tid}>
+                  <SiteAfter trade={tid} name={SAMPLE_NAMES[tid]} eager={tid === start} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <input
-          className="stage-range"
-          type="range"
-          min="0"
-          max="100"
-          step="1"
-          defaultValue="52"
-          aria-label={d.sliderLabel}
-          data-value={d.sliderValue}
-          data-range=""
-        />
-        <div className="stage-bar" aria-hidden="true">
-          <span className="stage-line" />
-          <span className="stage-ring" />
-          <span className="stage-handle">
-            <Icon name="arrows-horizontal" />
-          </span>
+          <input
+            className="stage-range"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            defaultValue="52"
+            aria-label={d.sliderLabel}
+            data-value={d.sliderValue}
+            data-range=""
+          />
+          <div className="stage-bar" aria-hidden="true">
+            <span className="stage-line" />
+            <span className="stage-ring" />
+            <span className="stage-handle">
+              <Icon name="arrows-horizontal" />
+            </span>
+          </div>
         </div>
       </div>
 

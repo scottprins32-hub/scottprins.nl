@@ -5,7 +5,8 @@
 .about-photo {
   max-width: 27.5rem;
   margin: 0;
-  overflow: hidden;
+  /* clip en niet hidden: anders volgt de foto dit vak en niet de pagina. */
+  overflow: clip;
   border-radius: 2px;
   align-self: start;
 }
@@ -66,18 +67,25 @@
 }
 .about-proof a {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
 }
 .about-shot {
   display: block;
-  overflow: hidden;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
   margin-bottom: 0.65rem;
   border-radius: 2px;
   /* Lijn aan de binnenkant: het gordijn knipt alles buiten het vak weg. */
   border: 1px solid rgb(11 14 17 / 0.18);
 }
+/* Los van de opmaak: een lange opname mag het kader nooit oprekken. */
 .about-shot img {
-  display: block;
+  position: absolute;
+  inset: 0 0 auto;
   width: 100%;
 }
 .about-proof-name {
@@ -101,12 +109,22 @@
   font-size: 1rem;
   color: var(--color-grey);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .about-shot img {
-    transition: transform 0.9s var(--ease-out);
+/* De echte site scrolt mee in zijn kader terwijl jij langs scrolt. */
+@keyframes shot-scroll {
+  to {
+    transform: translateY(calc(62.5cqw - 100%));
   }
-  .about-proof a:hover .about-shot img {
-    transform: scale(1.04);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .about-shot {
+      view-timeline: --shot block;
+    }
+    .about-shot img {
+      animation: shot-scroll linear both;
+      animation-timeline: --shot;
+      animation-range: cover 28% cover 82%;
+    }
   }
 }
 @media (min-width: 64rem) {

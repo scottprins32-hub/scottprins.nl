@@ -14,6 +14,19 @@ export function initPage(): void {
   jumpToHash();
   reveals(document);
   personalWhatsApp();
+  document.addEventListener('pointerover', inkFromPointer, { passive: true });
+  document.addEventListener('pointerout', inkFromPointer, { passive: true });
+}
+
+/** Een knop vult zich vanaf de plek waar je hem in gaat, en loopt leeg naar
+    de plek waar je hem verlaat. De vulling zelf is CSS (global.css). */
+function inkFromPointer(e: PointerEvent): void {
+  if (e.pointerType !== 'mouse') return;
+  const btn = (e.target as Element | null)?.closest?.<HTMLElement>('.btn');
+  if (!btn || btn.contains(e.relatedTarget as Node | null)) return;
+  const r = btn.getBoundingClientRect();
+  btn.style.setProperty('--x', `${e.clientX - r.left}px`);
+  btn.style.setProperty('--y', `${e.clientY - r.top}px`);
 }
 
 /**

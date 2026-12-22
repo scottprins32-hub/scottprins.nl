@@ -23,7 +23,6 @@ for t in TRADES:
     JOBS[f'{t}-voor'] = (SRC / 'trades' / f'{t}-voor.jpg', [320, 560])
 JOBS['scott'] = (SRC / 'img' / 'scott.webp', [400, 640, 800])
 JOBS['modernpitching-desktop'] = (SRC / 'proof' / 'modernpitching-desktop.webp', [560, 840, 1120])
-JOBS['modernpitching-phone'] = (SRC / 'proof' / 'modernpitching-phone.webp', [160, 240, 320])
 
 manifest = {}
 for name, (path, widths) in JOBS.items():

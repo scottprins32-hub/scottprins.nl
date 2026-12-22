@@ -73,6 +73,7 @@
     text-size-adjust: 100%;
   }
   body {
+    position: relative;
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.55;
@@ -179,35 +180,49 @@
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Een knop vult zich vanaf de plek waar de muis hem raakt: de punt,
+     uitvergroot. --x en --y komen uit scripts/page.ts. */
+  .btn-main,
+  .btn-line {
+    z-index: 0;
+    overflow: hidden;
+  }
   .btn-main {
     background: var(--color-indigo);
     color: #ffffff;
   }
-  .btn-main:hover {
-    background: var(--color-indigo-hi);
-  }
-  /* Omlijnd; met de muis erop vult hij zich met inkt. */
   .btn-line {
-    z-index: 0;
-    overflow: hidden;
     color: var(--color-ink);
     box-shadow: inset 0 0 0 1.5px var(--color-ink);
   }
   @media (hover: hover) {
+    .btn-main::before,
     .btn-line::before {
       content: '';
       position: absolute;
-      inset: 0;
+      left: var(--x, 50%);
+      top: var(--y, 50%);
       z-index: -1;
+      width: 230%;
+      aspect-ratio: 1;
+      margin: -115% 0 0 -115%;
+      border-radius: 50%;
       background: var(--color-ink);
-      transform: scaleX(0);
-      transform-origin: 0 50%;
+      transform: scale(0);
     }
     .btn-line:hover {
       color: var(--color-paper);
     }
+    .btn-main:hover::before,
     .btn-line:hover::before {
-      transform: scaleX(1);
+      transform: scale(1);
+    }
+    /* Op een donker vlak is de vulling papier. */
+    .on-ink .btn-main::before {
+      background: var(--color-paper);
+    }
+    .on-ink .btn-main:hover {
+      color: var(--color-ink);
     }
   }
   .btn .icon {
@@ -234,7 +249,13 @@
 }
 
 /* ======================================================================
-   Beweging.
+   Beweging. Eén hoofdrol: de punt uit het logo.
+
+     kop       hij valt, stuitert en landt als punt achter de laatste zin
+     schuif    hij vliegt uit de kop en wordt de greep (scripts/punt.ts)
+     donker    hij opent het donkere vlak (data-reveal="wipe")
+     werkwijze hij loopt de vijf dagen af (Process.css)
+     knop      hij vult de knop vanaf de plek waar je hem aanraakt
 
    Alles is CSS: transform, opacity en clip-path. scripts/reveal.ts zet
    alleen data-in op een blok zodra het in beeld komt; er loopt niets mee
@@ -252,6 +273,7 @@
 }
 .hw-in {
   display: inline-block;
+  transform-origin: 0 100%;
 }
 .hw-last {
   white-space: nowrap;
@@ -270,7 +292,59 @@
 }
 @keyframes word-rise {
   from {
-    transform: translateY(150%);
+    transform: translateY(150%) rotate(7deg);
+  }
+}
+/* De punt valt met zwaartekracht: versnellen, indeuken, twee keer stuiteren. */
+@keyframes dot-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--drop, -1.1em)) scale(0.85, 1.2);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  8% {
+    opacity: 1;
+  }
+  42% {
+    transform: translateY(0) scale(0.9, 1.15);
+    animation-timing-function: ease-out;
+  }
+  49% {
+    transform: translateY(0) scale(1.55, 0.5);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  64% {
+    transform: translateY(-0.34em) scale(0.95, 1.08);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  79% {
+    transform: translateY(0) scale(1.25, 0.76);
+  }
+  90% {
+    transform: translateY(-0.05em) scale(0.97, 1.04);
+  }
+}
+/* Het laatste woord voelt de landing. */
+@keyframes jolt {
+  30% {
+    transform: translateY(0.035em) rotate(0.5deg);
+  }
+  65% {
+    transform: translateY(-0.012em);
+  }
+}
+@keyframes wipe {
+  0% {
+    clip-path: circle(0 at 50% 24%);
+    background-color: var(--color-indigo);
+  }
+  24%,
+  32% {
+    clip-path: circle(1.6rem at 50% 24%);
+    background-color: var(--color-indigo);
+  }
+  100% {
+    clip-path: circle(150% at 50% 24%);
   }
 }
 @keyframes dot-pop {
@@ -321,34 +395,34 @@
     transform: translateY(150%);
   }
   .js [data-reveal='title']:not([data-in]) .dot {
-    transform: scale(0);
-  }
-  .js [data-reveal='step']:not([data-in]) > .ln {
-    transform: scaleX(0);
+    opacity: 0;
   }
   .js [data-reveal='curtain']:not([data-in]) {
     clip-path: inset(0 0 100% 0);
   }
+  .js [data-reveal='wipe']:not([data-in]) {
+    clip-path: circle(0 at 50% 24%);
+  }
 
   /* In beeld. */
   [data-reveal='up'][data-in],
-  [data-reveal='step'][data-in] > * {
+  [data-reveal='step'][data-in] > :not(.ln) {
     animation: rise 0.9s var(--ease-out) backwards;
-  }
-  [data-reveal='step'][data-in] > * {
-    animation-delay: inherit;
-  }
-  [data-reveal='step'][data-in] > .ln {
-    animation-name: line-draw;
-    animation-timing-function: var(--ease-inout);
   }
   [data-reveal='title'][data-in] .hw-in {
     animation: word-rise 1s var(--ease-out) backwards;
     animation-delay: calc(var(--i, 0) * 0.06s);
   }
   [data-reveal='title'][data-in] .dot {
-    animation: dot-pop 0.7s var(--ease-spring) backwards;
+    animation: dot-drop 1.05s linear backwards;
     animation-delay: calc(0.35s + var(--i, 0) * 0.06s);
+  }
+  [data-reveal='title'][data-in] .hw-last .hw {
+    animation: jolt 0.4s ease-out;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.06s + 0.45s);
+  }
+  [data-reveal='wipe'][data-in] {
+    animation: wipe 1.35s var(--ease-inout) backwards;
   }
   [data-reveal='curtain'][data-in] {
     animation: curtain 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -360,15 +434,15 @@
   /* Knoppen en links. */
   .btn {
     transition:
-      background-color 0.25s ease,
       color 0.3s ease,
       transform 0.2s ease;
   }
   .btn:active {
     transform: scale(0.97);
   }
+  .btn-main::before,
   .btn-line::before {
-    transition: transform 0.45s var(--ease-out);
+    transition: transform 0.6s var(--ease-out);
   }
   .btn .icon-arrow-right {
     transition: transform 0.35s var(--ease-out);

@@ -9,6 +9,8 @@
   font-size: var(--text-display-xl);
   /* Ruimte tussen de staart van de j en de b eronder. */
   line-height: 1.08;
+  /* Hier valt de punt van boven het scherm. */
+  --drop: -70vh;
 }
 .hero-side {
   display: flex;

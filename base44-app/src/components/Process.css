@@ -20,12 +20,33 @@
 .process-step {
   padding-bottom: 1.75rem;
 }
+/* De lijn, en de punt die hem trekt. Bij 'Live' blijft de punt staan. */
 .process-step .ln {
+  --d: 11px;
+  position: relative;
   display: block;
   height: 2px;
   margin-bottom: 1.25rem;
+}
+.process-step .ln::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--color-ink);
   transform-origin: 0 50%;
+}
+.process-step .ln::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((2px - var(--d)) / 2);
+  width: 100%;
+  height: var(--d);
+  background: radial-gradient(closest-side, var(--color-indigo) 94%, transparent) 100% 50% / var(--d) var(--d) no-repeat;
+  opacity: 0;
+}
+.process-step:last-child .ln::after {
+  opacity: 1;
 }
 .process-step h3 {
   margin: 0.5rem 0;
@@ -53,13 +74,51 @@
   font-size: 0.9375rem;
   color: var(--color-grey);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .process-step .ln {
-    transition: background-color 0.3s ease;
+@media (hover: hover) {
+  .process-step:hover .ln::before {
+    background: var(--color-indigo);
   }
 }
-@media (hover: hover) {
-  .process-step:hover .ln {
-    background: var(--color-indigo);
+@keyframes ln-run {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--d) - 100%));
+  }
+  1%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .process-step {
+    --beat: 0s;
+    --start: calc(var(--n) * var(--beat));
+  }
+  .process-step .ln::before {
+    transition: background-color 0.3s ease;
+  }
+  .js .process-step:not([data-in]) .ln::before {
+    transform: scaleX(0);
+  }
+  .js .process-step:not([data-in]) .ln::after {
+    opacity: 0;
+  }
+  .process-step[data-in] .ln::before {
+    animation: line-draw 0.62s linear var(--start) backwards;
+  }
+  .process-step[data-in] .ln::after {
+    animation: ln-run 0.62s linear var(--start) backwards;
+  }
+  .process-steps .process-step[data-in] > :not(.ln) {
+    animation-delay: calc(var(--start) + 0.12s);
+  }
+  /* Naast elkaar: om de beurt, zodat de punt van dag naar dag loopt. */
+  @media (min-width: 64rem) {
+    .process-step {
+      --beat: 0.62s;
+    }
   }
 }

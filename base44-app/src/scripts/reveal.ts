@@ -7,6 +7,7 @@
  *   step     stappen: de lijn tekent zich, de tekst volgt
  *   curtain  beelden: schuiven open
  *   slip     de bestelbon
+ *   wipe     een donker vlak: de punt groeit tot hij alles vult
  *   price    het bedrag rolt binnen (Price.css)
  *   compare  de schuif veegt van oud naar nieuw (Upgrade.css)
  *
@@ -14,15 +15,27 @@
  * boven het scherm telt meteen als gezien, zodat er na een sprong naar een
  * anker nooit een leeg stuk pagina achterblijft.
  */
+import { reducedMotion } from './motion';
+
 export function reveals(root: ParentNode = document): void {
   const all = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]:not([data-in])'));
-  const show = (el: HTMLElement) => el.setAttribute('data-in', '');
+  const wipeAround = (el: HTMLElement) => el.parentElement?.closest<HTMLElement>('[data-reveal="wipe"]') ?? null;
+  const show = (el: HTMLElement) => {
+    if (el.hasAttribute('data-in')) return;
+    el.setAttribute('data-in', '');
+    el.dispatchEvent(new Event('reveal'));
+    /* Wat in een donker vlak staat, komt pas als het vlak open is. */
+    if (el.dataset.reveal === 'wipe') {
+      const inside = all.filter((x) => wipeAround(x) === el);
+      window.setTimeout(() => watch(inside, '-8%'), reducedMotion() ? 0 : 800);
+    }
+  };
   if (!('IntersectionObserver' in window)) {
     all.forEach(show);
     return;
   }
 
-  const watch = (els: HTMLElement[], bottom: string, threshold = 0) => {
+  function watch(els: HTMLElement[], bottom: string, threshold = 0): void {
     const io = new IntersectionObserver(
       (entries) => {
         let n = 0;
@@ -39,18 +52,23 @@ export function reveals(root: ParentNode = document): void {
       { rootMargin: `1000000px 0px ${bottom} 0px`, threshold },
     );
     els.forEach((el) => io.observe(el));
-  };
+  }
   /* De footer staat onderaan: die haalt een marge misschien nooit. */
   const inFooter = (el: HTMLElement) => el.closest('footer') !== null;
   /* De schuif veegt pas als je er echt iets van ziet. */
   const inSlider = (el: HTMLElement) => el.dataset.reveal === 'compare';
-  watch(all.filter((el) => !inFooter(el) && !inSlider(el)), '-8%');
+  const isWipe = (el: HTMLElement) => el.dataset.reveal === 'wipe';
+  watch(all.filter((el) => !inFooter(el) && !inSlider(el) && !isWipe(el) && !wipeAround(el)), '-8%');
+  watch(all.filter(isWipe), '-22%');
   watch(all.filter(inSlider), '0px', 0.4);
   watch(all.filter(inFooter), '0px');
 
   /* Met de tab-toets kun je verder springen dan je scrolt. */
   document.addEventListener('focusin', (e) => {
-    const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-reveal]:not([data-in])');
-    if (el) show(el);
+    let el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-reveal]');
+    while (el) {
+      show(el);
+      el = el.parentElement?.closest<HTMLElement>('[data-reveal]');
+    }
   });
 }

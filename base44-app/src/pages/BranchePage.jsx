@@ -33,7 +33,7 @@ export default function BranchePage({ branche: b }) {
             <p className="label" data-reveal="up">
               {b.eyebrow}
             </p>
-            <h1 id="bp-title" className="display bp-title" data-reveal="title">
+            <h1 id="bp-title" className="display bp-title" data-reveal="title" data-punt="">
               <Words text={b.h1} />
             </h1>
             <p className="lead bp-intro" data-reveal="up">
@@ -62,7 +62,7 @@ export default function BranchePage({ branche: b }) {
           </div>
         </section>
 
-        <section className="section-pad bp-pain on-ink" aria-labelledby="bp-pain-title">
+        <section className="section-pad bp-pain on-ink" data-reveal="wipe" aria-labelledby="bp-pain-title">
           <div className="wrap bp-two">
             <h2 id="bp-pain-title" className="display bp-h2-big" data-reveal="title">
               <Words text={b.painTitle} />

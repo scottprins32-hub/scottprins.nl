@@ -29,3 +29,23 @@
     grid-template-columns: 6fr 5fr;
   }
 }
+
+/* De slotzin licht woord voor woord op terwijl je scrolt. Ook gedimd is hij
+   leesbaar (contrast boven 4,5), en zonder ondersteuning staat hij gewoon aan. */
+@keyframes lit {
+  from {
+    color: #858d99;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .indruk-punch {
+      view-timeline: --punch block;
+    }
+    .lit {
+      animation: lit linear both;
+      animation-timeline: --punch;
+      animation-range: cover calc(14% + var(--i) * 30%) cover calc(22% + var(--i) * 30%);
+    }
+  }
+}

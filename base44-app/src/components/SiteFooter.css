@@ -79,3 +79,24 @@
 .footer-bottom p {
   margin: 0;
 }
+
+/* Onder je website zit een betere: de footer ligt al klaar onder de pagina
+   en komt tevoorschijn terwijl de rest eraf schuift. */
+@keyframes uncover {
+  from {
+    transform: translateY(-13rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .footer {
+      overflow: clip;
+      view-timeline: --footer block;
+    }
+    .footer > .wrap {
+      animation: uncover linear both;
+      animation-timeline: --footer;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}

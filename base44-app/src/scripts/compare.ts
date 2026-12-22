@@ -12,6 +12,7 @@
  *   toetsenbord: het onzichtbare schuifveld eronder, met de pijltjes
  */
 import { reducedMotion } from './motion';
+import { flyToSlider } from './punt';
 import { siteIntro } from './site-intro';
 import { isTradeId, toDomain, type TradeId } from '../data/trade-ids';
 import { currentName, getState, setState, subscribe, wasRestored } from './state';
@@ -70,6 +71,16 @@ export function initCompare(root: HTMLElement): void {
     cancelAnimationFrame(frame);
     root.setAttribute('data-touched', '');
   }
+
+  /* In beeld: de punt uit de kop komt aanvliegen en trekt de schuif open. */
+  stage.addEventListener(
+    'reveal',
+    async () => {
+      await flyToSlider(stage, () => root.hasAttribute('data-touched')).catch(() => undefined);
+      root.setAttribute('data-go', '');
+    },
+    { once: true },
+  );
 
   set(START);
   range.addEventListener('input', () => {
