@@ -28,6 +28,7 @@ npm run dev        # http://localhost:5173
 npm test           # teksten (nl/en), bestelbon-regels, mail-labels
 npm run build      # wat Base44 ook draait
 npm run images     # WebP-versies opnieuw maken
+node scripts/check-overlap.mjs   # geen tekst over tekst, op elke scrollstand (na een PREVIEW=1-build)
 bash scripts/preview.sh   # preview op GitHub Pages (zonder Base44)
 ```
 

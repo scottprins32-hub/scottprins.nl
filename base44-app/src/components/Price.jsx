@@ -65,7 +65,11 @@ export default function Price() {
           </ul>
         </div>
 
-        <div className="price-block">
+      </div>
+
+      {/* Een eigen rij: het plakkende bedrag kan nooit verder dan de zijne. */}
+      <div className="wrap price-grid price-more">
+        <div>
           <h3 className="label price-sub" data-reveal="up">
             {p.compareLabel}
           </h3>
@@ -79,7 +83,7 @@ export default function Price() {
           </ul>
         </div>
 
-        <div className="price-block price-why" id="waarom">
+        <div className="price-why" id="waarom">
           <h3 className="price-subtitle" data-reveal="up">
             {p.whyTitle}
           </h3>

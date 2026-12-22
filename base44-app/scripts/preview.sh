@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PREVIEW=1 npm run build
+# Eerst zeker weten dat er nergens tekst over tekst valt; anders niet publiceren.
+node scripts/check-overlap.mjs
 
 SRC=$(git rev-parse --short HEAD)
 DIRTY=$(git status --porcelain -- . | grep -q . && echo ' + niet-gecommitte wijzigingen' || true)
