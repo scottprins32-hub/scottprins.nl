@@ -1,77 +1,46 @@
 /**
- * Navigatie: achtergrond na de eerste pixels, wegschuiven bij naar beneden
- * scrollen, terugkomen bij omhoog. En het telefoonmenu als <dialog>.
+ * Navigatie: het telefoonmenu als <dialog>, en op de homepage de link van de
+ * sectie waar je nu bent.
  */
-import { gsap, reducedMotion, getLenis } from './motion/core';
-
 export function initNav(): void {
   const nav = document.querySelector<HTMLElement>('[data-site-nav]');
   if (!nav) return;
-
-  let last = window.scrollY;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const y = window.scrollY;
-    nav.classList.toggle('is-scrolled', y > 24);
-    /* Pas wegschuiven als je echt aan het lezen bent, niet in de hero. */
-    const down = y > last + 4;
-    const up = y < last - 4;
-    if (down && y > window.innerHeight * 0.6) nav.classList.add('is-hidden');
-    else if (up || y < 80) nav.classList.remove('is-hidden');
-    last = y;
-  };
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true },
-  );
-  update();
   currentSection(nav);
 
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
   const openBtn = nav.querySelector<HTMLButtonElement>('[data-menu-open]');
   if (!menu || !openBtn) return;
 
+  openBtn.setAttribute('aria-expanded', 'false');
   openBtn.addEventListener('click', () => {
     menu.showModal();
     openBtn.setAttribute('aria-expanded', 'true');
-    getLenis()?.stop();
-    if (!reducedMotion()) {
-      gsap.from(menu.querySelectorAll('.menu-links li, .menu-bottom > *'), {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.05,
-        ease: 'expo.out',
-        clearProps: 'all',
-      });
-    }
+    /* De pagina eronder blijft staan waar hij staat. */
+    document.documentElement.style.overflow = 'hidden';
   });
-  menu.addEventListener('close', () => {
+  const closed = () => {
     openBtn.setAttribute('aria-expanded', 'false');
-    getLenis()?.start();
-  });
+    document.documentElement.style.overflow = '';
+  };
+  menu.addEventListener('close', closed);
   menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
-  /* Een link in het menu: eerst dicht, dan pas scrollen (anders scrolt
-     Lenis een pagina die nog achter het menu ligt). */
+  /* Een link in het menu: eerst dicht en de pagina los, dan pas springt de
+     browser naar het anker. */
   for (const link of menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]')) {
     link.addEventListener('click', () => {
-      getLenis()?.start();
       menu.close();
+      closed();
     });
   }
+  /* Draai je de telefoon of maak je het venster breder, dan is het menu weg. */
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+    if (e.matches && menu.open) menu.close();
+  });
 }
 
 /**
- * Op de homepage: de link van de sectie die midden in beeld staat, krijgt
- * aria-current. Staat er een sectie zonder link in beeld (de 50 ms-test, de
- * bestelbon), dan staat er niets aan.
+ * De link van de sectie die midden in beeld staat, krijgt aria-current.
+ * Staat er een sectie zonder link in beeld, dan staat er niets aan.
  */
 function currentSection(nav: HTMLElement): void {
   const pairs = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]'))

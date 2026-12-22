@@ -1,5 +1,51 @@
+/* ----------------------------------------------------------------------
+   De voorbeeldsites hebben hun eigen letters, los van de huisstijl: elke
+   zaak zijn eigen gezicht. Ze laden pas als er een voorbeeld in beeld is.
+   ---------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/InstrumentSerif-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/DMMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/fonts/DMMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --ex-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --ex-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  --ex-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 /* ======================================================================
-   De voorbeeldsites in het upgrade-ding (en op /voorbeeld/).
+   De voorbeeldsites bij het voorbeeld (en op /voorbeeld/).
 
    Beide soorten zijn ontworpen op een virtuele breedte: 1280 px (desktop)
    of 390 px (telefoon). Het ding schaalt ze met transform naar de echte
@@ -191,7 +237,7 @@
   --line: rgb(29 27 24 / 0.16);
   --radius: 999px;
   --radius-media: 24px;
-  --title-font: var(--font-sans);
+  --title-font: var(--ex-sans);
   --title-stretch: 100%;
   --title-weight: 600;
   --title-size: clamp(44px, 8cqi, 112px);
@@ -206,7 +252,7 @@
   overflow: hidden;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--ex-sans);
   font-size: 16px;
   line-height: 1.5;
   text-align: left;
@@ -273,7 +319,7 @@
 }
 .new-eyebrow {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--ex-mono);
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -418,7 +464,7 @@
   --accent: #b5562b;
   --accent-ink: #fff8ef;
   --line: rgb(43 29 18 / 0.18);
-  --title-font: var(--font-serif);
+  --title-font: var(--ex-serif);
   --title-weight: 400;
   --title-size: clamp(44px, 6.8cqi, 96px);
   --title-size-m: 48px;
@@ -430,7 +476,7 @@
   font-style: italic;
 }
 .new[data-look='bakker'] .new-logo {
-  font-family: var(--font-serif);
+  font-family: var(--ex-serif);
   font-weight: 400;
   font-size: 26px;
   font-stretch: normal;
@@ -460,13 +506,13 @@
   order: -1;
 }
 .new[data-look='kapper'] .new-title em {
-  font-family: var(--font-serif);
+  font-family: var(--ex-serif);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
 .new[data-look='kapper'] .new-nav {
-  font-family: var(--font-mono);
+  font-family: var(--ex-mono);
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -486,7 +532,7 @@
   --accent-ink: #14110d;
   --line: rgb(241 230 210 / 0.22);
   --radius: 2px;
-  --title-font: var(--font-serif);
+  --title-font: var(--ex-serif);
   --title-weight: 400;
   --title-size: clamp(48px, 8.6cqi, 120px);
   --title-size-m: 50px;
@@ -531,7 +577,7 @@
   color: var(--ink);
 }
 .new[data-look='restaurant'] .new-logo {
-  font-family: var(--font-serif);
+  font-family: var(--ex-serif);
   font-weight: 400;
   font-size: 24px;
   font-stretch: normal;
@@ -618,7 +664,7 @@
   --title-tracking: -0.035em;
 }
 .new[data-look='praktijk'] .new-title em {
-  font-family: var(--font-serif);
+  font-family: var(--ex-serif);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;

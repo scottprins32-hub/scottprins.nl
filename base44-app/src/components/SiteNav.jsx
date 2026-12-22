@@ -1,7 +1,7 @@
 /**
- * Vaste navigatie. Schuift weg bij naar beneden scrollen en komt terug bij
- * omhoog scrollen; met toetsenbordfocus erin blijft hij altijd staan.
- * Op de telefoon opent het menu als <dialog>: focus blijft erin en Esc
+ * Navigatie. Blijft bovenaan staan, met een dunne lijn die laat zien hoe ver
+ * je bent (puur CSS, waar de browser het kan). De knop is dus altijd één tik
+ * weg. Op de telefoon opent het menu als <dialog>: focus blijft erin en Esc
  * sluit hem, zonder eigen focus-val.
  */
 import { useEffect } from 'react';
@@ -17,11 +17,12 @@ import Icon from './Icon';
 import './SiteNav.css';
 
 /** Op de homepage zijn de ankers lokaal (#prijs); elders wijzen ze naar de homepage. */
-export default function SiteNav({ home = true }) {
+export default function SiteNav({ home = true, orderHref }) {
   const locale = useLocale();
   const { nav, whatsapp } = useT();
   const homeUrl = url(altPath('/', locale));
   const href = (hash) => (home ? hash : `${homeUrl}${hash}`);
+  const order = orderHref ?? href('#bestellen');
 
   useEffect(() => {
     initNav();
@@ -44,23 +45,22 @@ export default function SiteNav({ home = true }) {
         </nav>
         <div className="nav-end">
           <LangSwitch className="nav-lang" />
-          <a className="btn btn-signal nav-cta" href={href('#bestellen')} data-magnetic="">
+          <a className="btn btn-main nav-cta" href={order}>
             {nav.cta}
           </a>
-          <button type="button" className="nav-menu" aria-haspopup="dialog" aria-controls="menu" data-menu-open="">
+          <button type="button" className="nav-menu" aria-haspopup="dialog" aria-controls="menu" aria-label={nav.menu} data-menu-open="">
             <Icon name="list" />
-            <span>{nav.menu}</span>
           </button>
         </div>
       </div>
+      <div className="nav-progress" aria-hidden="true" />
 
       <dialog id="menu" className="menu" aria-label={nav.label} data-menu="">
         <div className="menu-inner wrap">
           <div className="menu-top">
             <Logo />
-            <button type="button" className="nav-menu" data-menu-close="">
+            <button type="button" className="nav-menu" aria-label={nav.close} data-menu-close="">
               <Icon name="x" />
-              <span>{nav.close}</span>
             </button>
           </div>
           <nav aria-label={nav.label}>
@@ -75,7 +75,7 @@ export default function SiteNav({ home = true }) {
             </ul>
           </nav>
           <div className="menu-bottom">
-            <a className="btn btn-signal" href={href('#bestellen')} data-menu-link="">
+            <a className="btn btn-main" href={order} data-menu-link="">
               {nav.cta}
               <Icon name="arrow-right" />
             </a>

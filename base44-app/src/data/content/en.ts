@@ -46,6 +46,7 @@ const nav = {
 };
 
 const hero = {
+  label: 'Web design from Badhoevedorp',
   titleStart: 'Under your website, there’s a',
   titleAccent: 'better',
   titleEnd: 'one.',
@@ -55,25 +56,14 @@ const hero = {
 };
 
 const device = {
-  regionLabel: 'Interactive demo: from an old website to a new one',
+  regionLabel: 'Demo: from an old website to a new one',
   tablistLabel: 'Pick your trade',
-  nameLabel: 'Your business name',
-  namePlaceholder: 'Type your business name',
-  hintFine: 'Press and hold to upgrade',
-  hintCoarse: 'Hold your thumb on the site',
-  hintLonger: 'Hold a little longer',
-  upgrade: 'Upgrade',
-  reset: 'Back to the old one',
-  revealedBefore: 'This is',
-  revealedAfter: `For ${PRICE}.`,
-  openFull: 'Open as a real site',
-  claim: 'Claim this site',
-  srDescription:
-    'On top is a dated website, underneath is a new version of the same business. Press and hold the site, or use the Upgrade button, to show the new version. Use the tabs to pick a trade and the text field to type the name of your own business.',
-  srRevealed: 'The new version is showing.',
-  srReset: 'The old version is showing again.',
-  beforeTag: 'What the average site looks like',
-  afterTag: 'What it could look like',
+  nameLabel: 'Put your own name on it',
+  namePlaceholder: 'Your business name',
+  sliderLabel: 'Slide between the old and the new website',
+  sliderValue: '{n}% of the new site showing',
+  caption: 'Drag the line. The average site on the left, what it could be on the right.',
+  openFull: 'Open the new site full size',
 };
 
 /* Copy per trade. `before` is the dated site (deliberately so), `after`
@@ -240,24 +230,8 @@ const oldSite = {
   ],
 };
 
-const vijftig = {
-  label: 'First impression',
+const indruk = {
   title: 'You get 50 milliseconds.',
-  hud: '2 × 50 ms',
-  intro: 'Two websites, 50 milliseconds each. Watch the cross and pick the business you would call.',
-  play: 'Start the test',
-  compare: 'Put them side by side',
-  ask: 'Which business would you call?',
-  site: 'Site',
-  old: 'old',
-  new: 'new',
-  picked: 'your pick',
-  pickedNew: 'You picked the new one without reading a word. Your customers decide just as fast.',
-  pickedOld: 'You picked the old one. Take a calm look at them side by side: which one suits your business?',
-  reducedVerdict: 'That is how short 50 milliseconds is: three frames on your screen. Which of these two would you call?',
-  flashReduced: 'That is how short 50 milliseconds is: three frames on your screen.',
-  replay: 'Once more',
-  claim: 'Claim the new one',
   body: [
     'That is how fast a visitor judges your website, before a single word is read. And that first judgement colours everything after it.',
     'Anyone who drops off then clicks back to Google. To the next name on the list.',
@@ -381,7 +355,7 @@ const about = {
     },
     {
       name: 'scottprins.nl',
-      text: 'The site you are on right now. Including that thing at the top.',
+      text: 'The site you are on right now. Including the slider at the top.',
       href: '#upgrade',
     },
   ],
@@ -510,18 +484,12 @@ const footer = {
   privacyLink: 'Privacy statement',
   termsLink: 'Terms and conditions',
   rights: `© ${new Date().getFullYear()} ${site.legalName}`,
-  timer: 'You’ve been here for {tijd}. Time enough for {aantal} first impressions.',
   credits: 'Photos in the demos: StockSnap (CC0).',
 };
 
 const whatsapp = {
   generic: 'Hi Scott, I have a question about a website.',
   named: 'Hi Scott, I would like a website for {name}.',
-};
-
-const sticky = {
-  price: PRICE,
-  cta: 'Claim your site',
 };
 
 const voorbeeld = {
@@ -546,14 +514,13 @@ export const en: Widen<typeof nl> = {
   device,
   trades,
   oldSite,
-  vijftig,
+  indruk,
   price,
   process,
   about,
   faq,
   order,
   footer,
-  sticky,
   whatsapp,
   voorbeeld,
   notFound,

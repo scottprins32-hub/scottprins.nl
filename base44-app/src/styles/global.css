@@ -1,96 +1,62 @@
 @import 'tailwindcss';
 
 /* ======================================================================
-   Lettertypes. Zelf gehost via src/assets, zodat Vite de paden herschrijft
-   (en ze dus ook onder de preview-submap kloppen).
-   Archivo is variabel in gewicht én breedte: 62% (smal) tot 125% (breed).
+   Lettertypes, zelf gehost: niets laadt van een andere server.
+   Besley voor de naam en de koppen, Hanken Grotesk voor de rest.
    ====================================================================== */
 @font-face {
-  font-family: 'Archivo';
-  src: url('/fonts/Archivo-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/InstrumentSerif-Regular.woff2') format('woff2');
+  font-family: 'Besley';
+  src: url('/fonts/Besley-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/InstrumentSerif-Italic.woff2') format('woff2');
+  font-family: 'Besley';
+  src: url('/fonts/Besley-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'DM Mono';
-  src: url('/fonts/DMMono-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/HankenGrotesk-Variable.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-}
-@font-face {
-  font-family: 'DM Mono';
-  src: url('/fonts/DMMono-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-/* Arial, bijgesteld naar de maten van Archivo: minder verspringen zolang
-   het echte lettertype nog laadt. Gemeten op een Nederlandse zin. */
-@font-face {
-  font-family: 'Archivo Fallback';
-  src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Liberation Sans');
-  size-adjust: 96.8%;
-  ascent-override: 90.7%;
-  descent-override: 21.7%;
-  line-gap-override: 0%;
 }
 
 /* ======================================================================
-   Tokens
+   Tokens. Papier, inkt en indigo. Indigo is de punt, een link of een knop,
+   en verder niets.
    ====================================================================== */
 @theme {
-  --font-sans: 'Archivo', 'Archivo Fallback', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-serif: 'Besley', Georgia, 'Times New Roman', serif;
 
-  /* Scotts huisstijl: inkt, crème en indigo. Niet puur zwart of wit.
-     signal      = het vlak van de hoofdknop (met signal-ink als tekst)
-     signal-text = accent als tekst, icoon of lijn op donker (AA-contrast)
-     Andere accentkleur? Alleen deze vier regels; zie README. */
-  --color-ink: #0b0e11;
-  --color-ink-2: #161b22;
-  --color-ink-3: #1f2630;
-  --color-bone: #faf8f4;
-  --color-bone-2: #c3c9d2;
-  --color-mute: #9aa3b0;
-  --color-signal: #4f46e5;
-  --color-signal-hi: #4338ca;
-  --color-signal-text: #8b85ff;
-  --color-signal-ink: #ffffff;
   --color-paper: #faf8f4;
-  --color-paper-ink: #0b0e11;
-  --color-paper-mute: #5c6470;
-  --color-line: rgb(250 248 244 / 0.12);
-  --color-line-strong: rgb(250 248 244 / 0.26);
+  --color-paper-2: #f0ece4;
+  --color-ink: #0b0e11;
+  --color-ink-2: #2a2f37;
+  --color-grey: #4a515c;
+  --color-grey-on-ink: #c3c9d2;
+  --color-indigo: #4f46e5;
+  --color-indigo-hi: #4338ca;
+  /* Indigo als tekst of punt op inkt (AA-contrast). */
+  --color-indigo-on-ink: #8b85ff;
+  --color-line: rgb(11 14 17 / 0.14);
+  --color-line-strong: rgb(11 14 17 / 0.4);
+  --color-line-on-ink: rgb(250 248 244 / 0.18);
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-inout-expo: cubic-bezier(0.87, 0, 0.13, 1);
-  --ease-inout-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Typeschaal. Groot, maar de hiërarchie zit in gewicht en kleur. */
-  --text-display-xl: clamp(2.9rem, 8.4vw, 9.5rem);
-  --text-display-l: clamp(2.25rem, 4.4vw, 4.5rem);
-  --text-display-m: clamp(1.6rem, 2.6vw, 2.6rem);
-  --text-lead: clamp(1.075rem, 1.3vw, 1.3rem);
-  --text-label: 0.75rem;
+  /* Besley is een brede letter: de maten zijn daarop afgesteld. */
+  --text-display-xl: clamp(2.45rem, 8.6vw, 7.2rem);
+  --text-display-l: clamp(2rem, 4.9vw, 3.9rem);
+  --text-display-m: clamp(1.55rem, 2.7vw, 2.05rem);
+  --text-lead: clamp(1.125rem, 1.6vw, 1.25rem);
 
   --breakpoint-xs: 26rem;
 }
@@ -100,9 +66,9 @@
    ====================================================================== */
 @layer base {
   html {
-    background: var(--color-ink);
-    color: var(--color-bone);
-    color-scheme: dark;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -110,24 +76,22 @@
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.55;
-    font-stretch: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Korrel op de lege donkere vlakken. Statisch: kost niets bij scrollen. */
-    background-color: var(--color-ink);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection {
-    background: var(--color-signal);
-    color: var(--color-signal-ink);
+    background: var(--color-indigo);
+    color: #ffffff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-signal-text);
+    outline: 2px solid var(--color-indigo);
     outline-offset: 3px;
-    border-radius: 4px;
   }
   [id] {
     scroll-margin-top: 5.5rem;
+  }
+  main:focus {
+    outline: none;
   }
   img,
   video {
@@ -137,55 +101,30 @@
   button {
     cursor: pointer;
   }
-  /* Lenis: alleen actief zonder prefers-reduced-motion. */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
 }
 
 /* ======================================================================
    Typografie
    ====================================================================== */
 @utility display {
-  font-family: var(--font-sans);
-  font-stretch: 112%;
-  font-weight: 760;
-  letter-spacing: -0.035em;
-  line-height: 0.92;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
   text-wrap: balance;
 }
-@utility serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: normal;
-  letter-spacing: -0.012em;
-  /* Een cursieve schreef oogt kleiner dan een zware schreefloze: iets
-     groter zetten zodat de x-hoogtes optisch gelijk liggen. */
-  font-size: 1.1em;
-  line-height: 0.8;
-}
 @utility label {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 400;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.4;
+  color: var(--color-grey);
 }
 @utility lead {
   font-size: var(--text-lead);
   line-height: 1.5;
+  color: var(--color-ink-2);
   text-wrap: pretty;
 }
 
@@ -194,16 +133,34 @@
    ====================================================================== */
 @utility wrap {
   width: 100%;
-  max-width: 92rem;
+  max-width: 72.5rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
 }
 @utility section-pad {
-  padding-block: clamp(5.5rem, 11vw, 10rem);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+/* Donkere vlakken: dezelfde onderdelen, omgekeerde kleuren. */
+.on-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.on-ink .lead {
+  color: var(--color-grey-on-ink);
+}
+.on-ink .label {
+  color: var(--color-grey-on-ink);
+}
+.on-ink :focus-visible {
+  outline-color: var(--color-indigo-on-ink);
+}
+.on-ink .dot {
+  color: var(--color-indigo-on-ink);
 }
 
 /* ======================================================================
-   Knoppen. De hoofdknop is het enige vlak in signaalkleur op de pagina.
+   Knoppen en links
    ====================================================================== */
 @layer components {
   .btn {
@@ -211,104 +168,231 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65em;
+    gap: 0.6em;
     min-height: 3.25rem;
-    padding: 0 1.5rem;
-    border-radius: 999px;
-    font-weight: 620;
-    font-stretch: 106%;
-    font-size: 1rem;
-    line-height: 1;
-    white-space: nowrap;
+    padding: 0.5rem 1.6rem;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
-    transition:
-      background-color 0.25s var(--ease-out-quart),
-      color 0.25s var(--ease-out-quart),
-      border-color 0.25s var(--ease-out-quart);
     -webkit-tap-highlight-color: transparent;
   }
-  .btn-signal {
-    background: var(--color-signal);
-    color: var(--color-signal-ink);
+  .btn-main {
+    background: var(--color-indigo);
+    color: #ffffff;
   }
-  .btn-signal:hover {
-    background: var(--color-signal-hi);
+  .btn-main:hover {
+    background: var(--color-indigo-hi);
   }
-  .btn-ghost {
-    border: 1px solid var(--color-line-strong);
-    color: var(--color-bone);
+  /* Omlijnd; met de muis erop vult hij zich met inkt. */
+  .btn-line {
+    z-index: 0;
+    overflow: hidden;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
   }
-  .btn-ghost:hover {
-    border-color: var(--color-bone);
-  }
-  .btn-ink {
-    background: var(--color-ink);
-    color: var(--color-bone);
-  }
-  .btn-ink:hover {
-    background: var(--color-ink-3);
+  @media (hover: hover) {
+    .btn-line::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-ink);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+    }
+    .btn-line:hover {
+      color: var(--color-paper);
+    }
+    .btn-line:hover::before {
+      transform: scaleX(1);
+    }
   }
   .btn .icon {
-    width: 1.1em;
-    height: 1.1em;
+    width: 1.15em;
+    height: 1.15em;
     flex: none;
   }
   .text-link {
+    color: var(--color-indigo);
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--color-line-strong);
-    transition: text-decoration-color 0.2s;
+    text-underline-offset: 0.2em;
   }
   .text-link:hover {
-    text-decoration-color: currentColor;
+    color: #3730a3;
+    text-decoration-thickness: 2px;
+  }
+  .on-ink .text-link {
+    color: var(--color-paper);
+  }
+  .on-ink .text-link:hover {
+    color: #ffffff;
   }
 }
 
 /* ======================================================================
-   Intro van de hero, puur CSS: de kop staat er bij de eerste paint en komt
-   woord voor woord uit een masker (zie Rise.jsx); de rest schuift erachter
-   aan. Geen wachten op JavaScript, en zonder JS werkt het net zo.
+   Beweging.
+
+   Alles is CSS: transform, opacity en clip-path. scripts/reveal.ts zet
+   alleen data-in op een blok zodra het in beeld komt; er loopt niets mee
+   tijdens het scrollen. Wie 'minder beweging' aan heeft staan, of geen
+   JavaScript draait, ziet alles meteen staan.
    ====================================================================== */
+/* Koppen per woord (Words.jsx): elk woord heeft een eigen masker, met
+   ruimte voor staarten en cursieve overhang. */
+.hw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.14em 0.16em 0.26em;
+  margin: -0.14em -0.16em -0.26em;
+}
+.hw-in {
+  display: inline-block;
+}
+.hw-last {
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  color: var(--color-indigo);
+  transform-origin: 50% 80%;
+}
+
 @keyframes rise {
   from {
-    transform: translateY(108%);
+    opacity: 0;
+    transform: translateY(28px);
   }
 }
-@keyframes fade-up {
+@keyframes word-rise {
+  from {
+    transform: translateY(150%);
+  }
+}
+@keyframes dot-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes slip-in {
   from {
     opacity: 0;
-    transform: translateY(2rem);
+    transform: translateY(56px) rotate(-2.4deg);
   }
 }
-.rise-w {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: top;
-  /* Ruimte voor onderstokken en cursieve overhang binnen het masker. */
-  padding: 0 0.06em 0.1em 0;
-  margin: 0 -0.06em -0.1em 0;
-}
-.rise-w > span {
-  display: inline-block;
-  animation: rise 1.15s var(--ease-out-expo) both;
-  animation-delay: calc(0.1s + var(--i, 0) * 0.06s);
-}
-.intro-up {
-  animation: fade-up 1.2s var(--ease-out-expo) both;
-  animation-delay: var(--d, 0.5s);
-}
-@media (prefers-reduced-motion: reduce) {
-  .rise-w > span,
-  .intro-up {
-    animation: none;
+@keyframes drift {
+  from {
+    transform: translateY(-5%) scale(1.12);
+  }
+  to {
+    transform: translateY(5%) scale(1.12);
   }
 }
 
-/* SplitText-regels: de mask voorkomt dat onderstokken worden afgekapt. */
-.split-line-mask {
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Wachten tot het blok in beeld komt (alleen met JavaScript). */
+  .js [data-reveal='up']:not([data-in]),
+  .js [data-reveal='slip']:not([data-in]),
+  .js [data-reveal='step']:not([data-in]) > :not(.ln) {
+    opacity: 0;
+  }
+  .js [data-reveal='title']:not([data-in]) .hw-in {
+    transform: translateY(150%);
+  }
+  .js [data-reveal='title']:not([data-in]) .dot {
+    transform: scale(0);
+  }
+  .js [data-reveal='step']:not([data-in]) > .ln {
+    transform: scaleX(0);
+  }
+  .js [data-reveal='curtain']:not([data-in]) {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* In beeld. */
+  [data-reveal='up'][data-in],
+  [data-reveal='step'][data-in] > * {
+    animation: rise 0.9s var(--ease-out) backwards;
+  }
+  [data-reveal='step'][data-in] > * {
+    animation-delay: inherit;
+  }
+  [data-reveal='step'][data-in] > .ln {
+    animation-name: line-draw;
+    animation-timing-function: var(--ease-inout);
+  }
+  [data-reveal='title'][data-in] .hw-in {
+    animation: word-rise 1s var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 0.06s);
+  }
+  [data-reveal='title'][data-in] .dot {
+    animation: dot-pop 0.7s var(--ease-spring) backwards;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.06s);
+  }
+  [data-reveal='curtain'][data-in] {
+    animation: curtain 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  [data-reveal='slip'][data-in] {
+    animation: slip-in 1.1s var(--ease-out) backwards;
+  }
+
+  /* Knoppen en links. */
+  .btn {
+    transition:
+      background-color 0.25s ease,
+      color 0.3s ease,
+      transform 0.2s ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-line::before {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn .icon-arrow-right {
+    transition: transform 0.35s var(--ease-out);
+  }
+  .btn:hover .icon-arrow-right {
+    transform: translateX(5px);
+  }
+
+  /* Meebewegen met het scrollen, waar de browser dat zelf kan. */
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@media print {
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 }
 
 /* ======================================================================
@@ -326,12 +410,11 @@
   border: 0;
 }
 .skip-link {
-  position: fixed;
+  position: fixed !important;
   left: 1rem;
   top: 1rem;
   z-index: 100;
   transform: translateY(-200%);
-  transition: transform 0.2s;
 }
 .skip-link:focus {
   transform: none;

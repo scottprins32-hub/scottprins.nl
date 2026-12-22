@@ -1,37 +1,33 @@
-/* Uit LegalPage.astro (Astro, scoped). In React gelden deze regels globaal; de klassen zijn per onderdeel uniek. */
 .legal {
-  padding-top: calc(4.5rem + clamp(2.5rem, 7vh, 5rem));
-  padding-bottom: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
 }
 .legal-wrap {
   max-width: 48rem;
 }
 .legal-updated {
-  margin: 0 0 1.25rem;
-  color: var(--color-mute);
+  margin: 0 0 1rem;
 }
 .legal-title {
   margin: 0;
-  font-size: var(--text-display-l);
+  font-size: clamp(1.95rem, 4.9vw, 3.9rem);
 }
 .legal-intro {
-  margin: 2rem 0 0;
-  color: var(--color-bone-2);
+  margin: 1.75rem 0 0;
 }
 .legal-section {
-  margin-top: 3rem;
-  padding-top: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--color-line);
 }
 .legal-section h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-  font-weight: 680;
-  font-stretch: 108%;
+  margin: 0 0 0.9rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .legal-section p {
   margin: 0 0 1rem;
-  color: var(--color-bone-2);
+  color: var(--color-ink-2);
 }

@@ -1,12 +1,11 @@
-/* Uit VoorbeeldPage.astro (Astro, scoped). In React gelden deze regels globaal; de klassen zijn per onderdeel uniek. */
 .vb {
   min-height: 100svh;
 }
 .vb-site {
   container: vp / inline-size;
   padding-bottom: 5.5rem;
-  background: var(--color-ink);
 }
+/* De balk van Scott: papier, zodat hij op elke voorbeeldsite los komt. */
 .vb-bar {
   position: fixed;
   left: 50%;
@@ -17,26 +16,25 @@
   gap: 0.75rem 1.25rem;
   width: min(calc(100% - 1.5rem), 60rem);
   padding: 0.5rem 0.5rem 0.5rem 1rem;
-  border-radius: 999px;
-  background: var(--color-ink-3);
+  border-radius: 2px;
+  background: var(--color-paper);
   box-shadow:
-    0 0 0 1px var(--color-line-strong),
-    0 18px 40px -12px rgb(0 0 0 / 0.6);
-  color: var(--color-bone);
+    0 0 0 1px rgb(11 14 17 / 0.18),
+    0 18px 40px -12px rgb(11 14 17 / 0.5);
   transform: translateX(-50%);
 }
 .vb-badge {
   flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-signal-text);
+  color: var(--color-indigo-hi);
 }
 .vb-note {
   margin: 0;
   font-size: 0.9375rem;
-  color: var(--color-bone-2);
+  color: var(--color-ink-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -44,15 +42,16 @@
 .vb-back {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   margin-left: auto;
-  color: var(--color-bone-2);
   font-size: 0.9375rem;
   white-space: nowrap;
 }
 .vb-back:hover {
-  color: var(--color-bone);
+  color: var(--color-indigo);
 }
 .vb-back .icon {
   width: 1.1rem;
@@ -61,6 +60,8 @@
 .vb-claim {
   flex: none;
   min-height: 2.75rem;
+  padding: 0.25rem 1.1rem;
+  font-size: 1rem;
 }
 @media (max-width: 52rem) {
   .vb-note {
@@ -68,6 +69,10 @@
   }
 }
 @media (max-width: 30rem) {
+  .vb-bar {
+    gap: 0.25rem;
+    padding-left: 0.75rem;
+  }
   /* Alleen het pijltje in beeld, de tekst blijft voor schermlezers. */
   .vb-back span {
     position: absolute;
@@ -78,6 +83,7 @@
     white-space: nowrap;
   }
   .vb-badge {
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
   }
 }

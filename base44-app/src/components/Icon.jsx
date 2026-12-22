@@ -9,6 +9,7 @@ import arrowUpRight from '@phosphor-icons/core/regular/arrow-up-right.svg?raw';
 import arrowDown from '@phosphor-icons/core/regular/arrow-down.svg?raw';
 import arrowCounterClockwise from '@phosphor-icons/core/regular/arrow-counter-clockwise.svg?raw';
 import arrowClockwise from '@phosphor-icons/core/regular/arrow-clockwise.svg?raw';
+import arrowsHorizontal from '@phosphor-icons/core/regular/arrows-horizontal.svg?raw';
 import check from '@phosphor-icons/core/regular/check.svg?raw';
 import x from '@phosphor-icons/core/regular/x.svg?raw';
 import list from '@phosphor-icons/core/regular/list.svg?raw';
@@ -27,6 +28,7 @@ const raw = {
   'arrow-down': arrowDown,
   'arrow-counter-clockwise': arrowCounterClockwise,
   'arrow-clockwise': arrowClockwise,
+  'arrows-horizontal': arrowsHorizontal,
   check,
   x,
   list,
@@ -57,7 +59,7 @@ export default function Icon({ name, className = 'icon', label }) {
       xmlns="http://www.w3.org/2000/svg"
       viewBox={icon.viewBox}
       fill="currentColor"
-      className={className}
+      className={`${className} icon-${name}`}
       focusable="false"
       {...a11y}
       dangerouslySetInnerHTML={{ __html: icon.inner }}

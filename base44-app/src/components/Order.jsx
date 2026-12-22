@@ -1,6 +1,6 @@
 /**
  * De bestelbon: een bon op papier, met de naam van jouw zaak erop zodra je
- * die in het upgrade-ding typt. Versturen gaat via de Base44-functie
+ * die bij het voorbeeld typt. Versturen gaat via de Base44-functie
  * sendLead (zie scripts/order.ts); lukt dat niet, dan staat dezelfde bon
  * klaar voor WhatsApp of mail.
  */
@@ -15,6 +15,7 @@ import { waHref } from '@/lib/whatsapp';
 import { useLocale, useT } from '@/lib/locale';
 import { initOrder } from '@/scripts/order';
 import Icon from './Icon';
+import Words from './Words';
 import './Order.css';
 
 export default function Order({ trade = DEFAULT_TRADE }) {
@@ -41,12 +42,14 @@ export default function Order({ trade = DEFAULT_TRADE }) {
   }, []);
 
   return (
-    <section className="order section-pad" id="bestellen" aria-labelledby="order-title" data-sticky-hide="">
+    <section className="order section-pad" id="bestellen" aria-labelledby="order-title">
       <div className="wrap order-grid">
         <div className="order-head">
-          <p className="label order-label">{o.label}</p>
+          <p className="label order-label" data-reveal="up">
+            {o.label}
+          </p>
           <h2 id="order-title" className="display order-title" data-reveal="title">
-            {o.titleStart} <em className="serif-accent order-accent">{o.titleAccent}</em>
+            <Words text={o.titleStart} accent={o.titleAccent} />
           </h2>
           <p className="lead order-lead" data-reveal="up">
             {o.lead}
@@ -54,7 +57,7 @@ export default function Order({ trade = DEFAULT_TRADE }) {
           <ul className="order-points" data-reveal="up">
             {o.points.map((point) => (
               <li key={point}>
-                <Icon name="check" />
+                <span className="bullet" aria-hidden="true" />
                 {point}
               </li>
             ))}
@@ -74,6 +77,7 @@ export default function Order({ trade = DEFAULT_TRADE }) {
         <div className="slip-wrap" data-order="" ref={ref}>
           <form
             className="slip"
+            data-reveal="slip"
             noValidate
             data-order-form=""
             data-locale={locale}
@@ -183,7 +187,7 @@ export default function Order({ trade = DEFAULT_TRADE }) {
                 </div>
               </div>
 
-              <button type="submit" className="btn btn-signal slip-submit" data-submit="">
+              <button type="submit" className="btn btn-main slip-submit" data-submit="">
                 <span data-submit-label="">{o.submit}</span>
                 <Icon name="arrow-right" />
               </button>
@@ -197,11 +201,11 @@ export default function Order({ trade = DEFAULT_TRADE }) {
               <div className="slip-fallback" data-fallback="" hidden>
                 <p data-fallback-text="">{import.meta.env.PREVIEW ? o.previewNote : o.errors.generic}</p>
                 <div className="slip-fallback-actions">
-                  <a className="btn btn-ink" data-fallback-wa="" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">
+                  <a className="btn btn-line" data-fallback-wa="" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">
                     <Icon name="whatsapp" />
                     {o.whatsapp}
                   </a>
-                  <a className="btn btn-ghost-ink" data-fallback-mail="" href={`mailto:${site.email}`}>
+                  <a className="btn btn-line" data-fallback-mail="" href={`mailto:${site.email}`}>
                     <Icon name="envelope" />
                     {o.mail}
                   </a>
@@ -213,11 +217,11 @@ export default function Order({ trade = DEFAULT_TRADE }) {
           <div className="slip slip-success" data-success="" hidden tabIndex={-1}>
             <div className="slip-paper">
               <span className="slip-stamp" aria-hidden="true">
-                OK
+                <Icon name="check" />
               </span>
               <h3 className="slip-success-title">{o.success.title}</h3>
               <p>{o.success.text}</p>
-              <a className="btn btn-ink" href={waHref(t.whatsapp.generic)} data-wa={t.whatsapp.named} target="_blank" rel="noopener">
+              <a className="btn btn-line" href={waHref(t.whatsapp.generic)} data-wa={t.whatsapp.named} target="_blank" rel="noopener">
                 <Icon name="whatsapp" />
                 {site.whatsappDisplay}
               </a>

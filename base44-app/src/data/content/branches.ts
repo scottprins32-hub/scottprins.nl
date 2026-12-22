@@ -9,7 +9,7 @@
  * één uitgewisseld woord zijn doorway pages en daar rekent Google op af.
  * Vandaar: eerst deze ene, meten, en pas dan de volgende.
  *
- * `trade` kiest welk voorbeeld het upgrade-ding bovenaan laat zien.
+ * `trade` kiest welk voorbeeld het voorbeeld bovenaan laat zien.
  */
 import type { TradeId } from '../trades';
 import { offer } from '../offer';
@@ -72,7 +72,7 @@ export const branchesNl: Branche[] = [
       'Wat ik níet doe: je dossiersysteem vervangen of medische beloftes verzinnen. De teksten schrijf ik op basis van een gesprek met jou, en jij leest alles na voordat het live gaat.',
     ],
     demoTitle: 'Zo kan jouw praktijksite eruitzien',
-    demoLead: 'Typ de naam van je praktijk en houd de site ingedrukt. Dit is het soort site dat je krijgt.',
+    demoLead: 'Typ de naam van je praktijk en sleep de lijn. Dit is het soort site dat je krijgt.',
     priceTitle: 'Wat kost een praktijksite?',
     priceLead: `${PRIJS} eenmalig, exclusief btw. Alles erin: ontwerp, motion, teksten, domein en hosting. Geen abonnement nodig.`,
     ctaTitle: 'Zelf zien hoe het voor jouw praktijk wordt?',
@@ -110,7 +110,7 @@ export const branchesEn: Branche[] = [
       'What I don’t do: replace your patient record system or make up medical promises. I write the copy from a conversation with you, and you read everything before it goes live.',
     ],
     demoTitle: 'What your practice site could look like',
-    demoLead: 'Type the name of your practice and press and hold the site. This is the kind of site you get.',
+    demoLead: 'Type the name of your practice and drag the line. This is the kind of site you get.',
     priceTitle: 'What does a practice site cost?',
     priceLead: `${PRICE} one-off, excluding VAT. Everything included: design, motion, copy, domain and hosting. No subscription needed.`,
     ctaTitle: 'Want to see how it would look for your practice?',

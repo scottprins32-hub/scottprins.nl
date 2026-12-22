@@ -1,43 +1,30 @@
 /**
- * De hero: de zin waar de hele site om draait, en eronder het ding dat hem
- * waarmaakt. Het woord 'betere' komt binnen als een ouderwetse blauwe link
- * en wordt dan zelf geüpgraded: de handtekening in het klein.
+ * De hero: de zin waar de hele site om draait, en eronder het bewijs. De
+ * schuif veegt bij het laden één keer van de oude naar de nieuwe site.
  */
 import { useT } from '@/lib/locale';
-import { tail } from '@/lib/text';
 import Icon from './Icon';
-import Rise from './Rise';
+import Words from './Words';
 import Upgrade from './upgrade/Upgrade';
 import './Hero.css';
 
 export default function Hero() {
   const { hero } = useT();
-  const startWords = hero.titleStart.split(/\s+/).filter(Boolean).length;
-  const end = tail(hero.titleEnd);
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <h1 id="hero-title" className="hero-title display" data-hero-title="">
-          <Rise text={hero.titleStart} />{' '}
-          <span className="rise-w">
-            <span className="hero-accent" style={{ '--i': startWords }} data-word={hero.titleAccent}>
-              <em className="hero-accent-new serif-accent">{hero.titleAccent}</em>
-              {!end.startsWith(' ') && end}
-            </span>
-          </span>
-          {end.startsWith(' ') && (
-            <>
-              {' '}
-              <Rise text={end.trim()} from={startWords + 1} />
-            </>
-          )}
+      <div className="wrap">
+        <p className="label hero-label" data-reveal="up">
+          {hero.label}
+        </p>
+        <h1 id="hero-title" className="display hero-title" data-reveal="title">
+          <Words text={hero.titleStart} accent={hero.titleAccent} end={hero.titleEnd} />
         </h1>
         <div className="hero-side">
-          <p className="lead hero-lead intro-up" style={{ '--d': '0.55s' }}>
+          <p className="lead hero-lead" data-reveal="up">
             {hero.lead}
           </p>
-          <div className="hero-ctas intro-up" style={{ '--d': '0.65s' }} data-sticky-after="">
-            <a className="btn btn-signal" href="#bestellen" data-magnetic="">
+          <div className="hero-ctas" data-reveal="up">
+            <a className="btn btn-main" href="#bestellen">
               {hero.cta}
               <Icon name="arrow-right" />
             </a>
@@ -46,7 +33,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <div className="hero-device intro-up" style={{ '--d': '0.8s' }}>
+        <div className="hero-device" data-reveal="up">
           <Upgrade id="upgrade" />
         </div>
       </div>

@@ -8,13 +8,13 @@ import { cx } from '@/lib/cx';
 import { currentPath, useLocale, useT } from '@/lib/locale';
 import './LangSwitch.css';
 
-export default function LangSwitch({ className = '', tone = 'ink' }) {
+export default function LangSwitch({ className = '' }) {
   const locale = useLocale();
   const { nav } = useT();
   /* Het pad zonder base en zonder taalprefix: zo blijf je op /privacy als je wisselt. */
   const kaal = currentPath().replace(/^\/en(?=\/|$)/, '') || '/';
   return (
-    <div className={cx('lang', `lang-${tone}`, className)} role="group" aria-label={nav.langLabel}>
+    <div className={cx('lang', className)} role="group" aria-label={nav.langLabel}>
       {LOCALES.map((code) => {
         const actief = code === locale;
         return (

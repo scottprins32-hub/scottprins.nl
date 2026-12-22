@@ -1,6 +1,6 @@
 /**
- * Privacyverklaring en algemene voorwaarden: rustig zetwerk, geen motion
- * behalve soepel scrollen. De teksten staan in content/*-legal.ts.
+ * Privacyverklaring en algemene voorwaarden: rustig zetwerk, geen beweging.
+ * De teksten staan in content/*-legal.ts.
  */
 import { useEffect } from 'react';
 import { site } from '@/data/site';

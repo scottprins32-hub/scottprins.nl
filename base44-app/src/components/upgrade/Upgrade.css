@@ -1,4 +1,3 @@
-/* Uit Upgrade.astro (Astro, scoped). In React gelden deze regels globaal; de klassen zijn per onderdeel uniek. */
 .device {
   container: device / inline-size;
   width: 100%;
@@ -15,7 +14,7 @@
 }
 .device-tabs {
   display: flex;
-  gap: 0.375rem;
+  gap: 0.25rem 1.5rem;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -46,113 +45,80 @@
   --fade-end: 3rem;
 }
 .device-tab {
+  position: relative;
   flex: none;
   min-height: 2.75rem;
-  padding: 0 1.05rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-bone-2);
-  font-size: 0.9375rem;
-  font-weight: 520;
-  font-stretch: 104%;
-  transition:
-    background-color 0.25s var(--ease-out-quart),
-    color 0.25s var(--ease-out-quart),
-    border-color 0.25s var(--ease-out-quart);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-grey);
+  font: inherit;
+  font-weight: 500;
+}
+.device-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.4rem;
+  height: 2px;
+  background: var(--color-indigo);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
 }
 .device-tab:hover {
-  border-color: var(--color-bone);
-  color: var(--color-bone);
+  color: var(--color-ink);
 }
 .device-tab[aria-selected='true'] {
-  border-color: var(--color-bone);
-  background: var(--color-bone);
   color: var(--color-ink);
+  font-weight: 600;
+}
+.device-tab[aria-selected='true']::after {
+  transform: scaleX(1);
 }
 .device-name {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex: 1 1 16rem;
-  max-width: 22rem;
+  max-width: 20rem;
 }
 .device-name-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-mute);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .device-name input {
   width: 100%;
   min-height: 3rem;
-  padding: 0 0 0.25rem;
-  border: 0;
-  border-bottom: 1px solid var(--color-line-strong);
-  border-radius: 0;
-  background: transparent;
-  color: var(--color-bone);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--color-ink);
   font: inherit;
-  font-size: 1.375rem;
-  font-weight: 560;
-  font-stretch: 108%;
-  letter-spacing: -0.01em;
-  transition: border-color 0.2s;
 }
 .device-name input::placeholder {
-  color: var(--color-mute);
+  color: var(--color-grey);
   opacity: 1;
 }
-.device-name input:focus {
-  outline: none;
-  border-bottom-color: var(--color-signal-text);
-}
 .device-name input:focus-visible {
-  outline: none;
+  outline-offset: 1px;
 }
 
 /* ---------------------------------------------------- het scherm -- */
-.stage-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.04em;
-  color: var(--color-mute);
-}
-.stage-domain {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.stage-tag {
-  flex: none;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.stage-tag-after,
-.device[data-state='revealed'] .stage-tag-before {
-  display: none;
-}
-.device[data-state='revealed'] .stage-tag-after {
-  display: inline;
-  color: var(--color-signal-text);
-}
-
 .stage {
+  --pos: 52%;
   position: relative;
   aspect-ratio: 1280 / 800;
   overflow: hidden;
-  border-radius: 0.875rem;
+  border-radius: 2px;
   background: #d3d7dd;
   box-shadow:
-    0 0 0 1px var(--color-line-strong),
-    0 48px 90px -50px rgb(0 0 0 / 0.75);
+    0 0 0 1px rgb(11 14 17 / 0.18),
+    0 40px 80px -48px rgb(11 14 17 / 0.45);
   container: stage / inline-size;
   isolation: isolate;
-  /* Verticaal scrollen blijft van de browser; vasthouden is van ons. */
+  cursor: ew-resize;
+  /* Verticaal scrollen blijft van de browser; zijwaarts slepen is van ons. */
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -164,10 +130,7 @@
   overflow: hidden;
 }
 .layer-after {
-  clip-path: circle(0px at 50% 50%);
-}
-.device[data-state='revealed'] .layer-after {
-  clip-path: none;
+  clip-path: inset(0 0 0 var(--pos));
 }
 .layer .vp {
   position: absolute;
@@ -188,220 +151,142 @@
   display: none;
 }
 
-/* De aanwijzing staat op de site zelf, waar je moet drukken: ook als de
-   knop eronder buiten beeld valt. De ring loopt vol terwijl je vasthoudt. */
-.stage-chip {
-  --chip-bg: var(--color-ink);
+/* Het echte schuifveld: voor toetsenbord en schermlezer. Muis en duim
+   gaan via het scherm zelf (compare.ts). */
+.stage-range {
   position: absolute;
-  left: 50%;
-  bottom: clamp(0.75rem, 2.5cqw, 1.25rem);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   margin: 0;
-  padding: 0.5rem 1rem 0.5rem 0.55rem;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  box-shadow:
-    0 0 0 1px var(--color-line-strong),
-    0 12px 32px -12px rgb(0 0 0 / 0.55);
-  color: var(--color-bone);
-  font-size: 0.875rem;
-  font-weight: 520;
-  white-space: nowrap;
-  pointer-events: none;
-  translate: -50% 0;
-  transition:
-    opacity 0.3s var(--ease-out-quart),
-    translate 0.3s var(--ease-out-quart),
-    scale 0.3s var(--ease-out-quart);
-}
-.chip-ring {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, var(--color-signal-text) 34%, transparent 40%),
-    radial-gradient(closest-side, var(--chip-bg) calc(100% - 2.5px), transparent calc(100% - 2px)),
-    conic-gradient(var(--color-signal-text) calc(var(--p, 0) * 1turn), rgb(255 255 255 / 0.22) 0);
-}
-.hint-coarse,
-.hint-longer {
-  display: none;
-}
-@media not ((hover: hover) and (pointer: fine)) {
-  .hint-fine {
-    display: none;
-  }
-  .hint-coarse {
-    display: inline;
-  }
-}
-/* Te kort gedrukt: zeg dat het langer moet. */
-.device[data-nudge] .stage-chip > .hint-fine,
-.device[data-nudge] .stage-chip > .hint-coarse {
-  display: none;
-}
-.device[data-nudge] .hint-longer {
-  display: inline;
-}
-.device[data-nudge] .stage-chip {
-  animation: chip-nudge 0.5s var(--ease-out-quart);
-}
-@keyframes chip-nudge {
-  40% {
-    scale: 1.07;
-  }
-}
-.device[data-holding] .stage-chip {
-  scale: 1.04;
-}
-.device[data-pouring] .stage-chip,
-.device[data-state='revealed'] .stage-chip {
   opacity: 0;
-  translate: -50% 0.5rem;
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .stage-chip {
-    transition: opacity 0.2s linear;
-  }
-  .device[data-nudge] .stage-chip {
-    animation: none;
-  }
-  .device[data-holding] .stage-chip {
-    scale: none;
-  }
-  .device[data-pouring] .stage-chip,
-  .device[data-state='revealed'] .stage-chip {
-    translate: -50% 0;
-  }
+.stage-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateX(var(--pos));
+}
+.stage-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--color-indigo);
+}
+.stage-handle,
+.stage-ring {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border-radius: 50%;
+}
+.stage-handle {
+  display: grid;
+  place-items: center;
+  background: var(--color-indigo);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgb(11 14 17 / 0.4);
+}
+.stage-handle .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.stage-range:focus-visible + .stage-bar .stage-handle {
+  box-shadow:
+    0 0 0 3px var(--color-paper),
+    0 0 0 6px var(--color-ink);
+}
+.stage-ring {
+  border: 2px solid var(--color-indigo);
+  opacity: 0;
 }
 @container device (width < 640px) {
   .stage {
-    aspect-ratio: 390 / 640;
+    aspect-ratio: 390 / 560;
   }
   .layer .vp {
     width: 390px;
-    height: 640px;
+    height: 560px;
     transform: scale(var(--s-js, tan(atan2(100cqw, 390px))));
-  }
-}
-
-/* ---------------------------------------------------- de balk eronder -- */
-.device-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  margin-top: 1.25rem;
-}
-.device-result {
-  display: none;
-  margin: 0;
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 560;
-  font-stretch: 108%;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-}
-.device-result strong {
-  font-weight: 760;
-  color: var(--color-bone);
-}
-.device-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-left: auto;
-}
-.device-claim,
-.device-open,
-.device-reset {
-  display: none;
-}
-.device[data-state='revealed'] .device-result {
-  display: block;
-}
-.device[data-state='revealed'] .device-claim,
-.device[data-state='revealed'] .device-open,
-.device[data-state='revealed'] .device-reset {
-  display: inline-flex;
-}
-.device[data-state='revealed'] .device-upgrade {
-  display: none;
-}
-/* Zonder JavaScript: geen knop die niets doet, wel de weg naar de echte site. */
-html:not(.js) .device-upgrade,
-html:not(.js) .stage-chip {
-  display: none;
-}
-html:not(.js) .device-open {
-  display: inline-flex;
-}
-
-.device-upgrade {
-  overflow: hidden;
-  isolation: isolate;
-  min-width: 9.5rem;
-}
-.device-upgrade-fill {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-bone);
-  transform: scaleX(var(--p, 0));
-  transform-origin: left center;
-  transition: transform 0.35s var(--ease-out-quart);
-}
-.device[data-holding] .device-upgrade-fill {
-  transition: none;
-}
-.device-reset {
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 0.25rem;
-  border: 0;
-  background: none;
-  color: var(--color-bone-2);
-  font: inherit;
-  font-size: 0.9375rem;
-  text-decoration: underline;
-  text-decoration-color: var(--color-line-strong);
-  text-underline-offset: 0.25em;
-}
-.device-reset:hover {
-  color: var(--color-bone);
-}
-.device-reset .icon {
-  width: 1.1em;
-  height: 1.1em;
-}
-
-@container device (width < 480px) {
-  .stage-domain {
-    display: none;
-  }
-  .stage-meta {
-    justify-content: flex-end;
-  }
-}
-@container device (width < 640px) {
-  .device-controls {
-    gap: 1rem;
   }
   .device-name {
     max-width: none;
   }
-  .device-bar {
-    align-items: stretch;
+}
+
+/* ------------------------------------------------------- eronder -- */
+.device-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+.device-caption {
+  margin: 0;
+  color: var(--color-grey);
+}
+.device-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Bij het laden: één keer vegen van oud naar nieuw, en de greep klopt drie
+   keer. De eerste aanraking stopt dat meteen. */
+@keyframes compare-clip {
+  from {
+    clip-path: inset(0 0 0 100%);
   }
-  .device-actions,
-  .device-actions .btn {
-    width: 100%;
+  to {
+    clip-path: inset(0 0 0 52%);
+  }
+}
+@keyframes compare-bar {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(52%);
+  }
+}
+@keyframes compare-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .device:not([data-in]):not([data-touched]) .layer-after {
+    clip-path: inset(0 0 0 100%);
+  }
+  .js .device:not([data-in]):not([data-touched]) .stage-bar {
+    transform: translateX(100%);
+  }
+  .device[data-in]:not([data-touched]) .layer-after {
+    animation: compare-clip 1.5s var(--ease-inout) 0.6s backwards;
+  }
+  .device[data-in]:not([data-touched]) .stage-bar {
+    animation: compare-bar 1.5s var(--ease-inout) 0.6s backwards;
+  }
+  .device[data-in]:not([data-touched]) .stage-ring {
+    animation: compare-ring 1.6s ease-out 2.5s 3;
+  }
+  .device-tab::after {
+    transition: transform 0.35s var(--ease-out);
   }
 }

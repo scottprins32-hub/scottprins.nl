@@ -4,7 +4,7 @@ import { useT } from '@/lib/locale';
 export default function SkipLink() {
   const { nav } = useT();
   return (
-    <a href="#main" className="skip-link btn btn-signal">
+    <a href="#main" className="skip-link btn btn-main">
       {nav.skip}
     </a>
   );

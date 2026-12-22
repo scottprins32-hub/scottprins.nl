@@ -1,16 +1,22 @@
 /**
  * De intro van een nieuwe voorbeeldsite: woorden van de kop komen omhoog,
- * de foto zakt van iets te dichtbij op zijn plek, de rest volgt. Gebruikt
- * in het upgrade-ding (na de onthulling) en op /voorbeeld/.
+ * de foto zakt van iets te dichtbij op zijn plek, de rest volgt. Bij het
+ * wisselen van branche en op /voorbeeld/.
  */
-import { gsap } from './motion/core';
+import { reducedMotion } from './motion';
 
-export function siteIntro(site: HTMLElement): gsap.core.Timeline {
-  const q = gsap.utils.selector(site);
-  return gsap
-    .timeline({ defaults: { ease: 'expo.out' } })
-    .from(q('.new-title .w'), { yPercent: 60, opacity: 0, duration: 1.05, stagger: 0.045 }, 0.05)
-    .from(q('[data-a="eyebrow"], [data-a="sub"], [data-a="ctas"]'), { y: 26, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.18)
-    .from(q('[data-a="media"] img'), { scale: 1.2, duration: 1.7 }, 0)
-    .from(q('[data-a="facts"] li'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.4);
+const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+export function siteIntro(site: HTMLElement): void {
+  if (reducedMotion() || !site.animate) return;
+  const play = (selector: string, from: Keyframe, duration: number, start: number, step = 0) => {
+    site.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate([from, {}], { duration, delay: start + i * step, easing: EASE, fill: 'backwards' });
+    });
+  };
+  play('.new-title .w', { transform: 'translateY(60%)', opacity: 0 }, 1050, 50, 45);
+  play('[data-a="eyebrow"], [data-a="sub"], [data-a="ctas"]', { transform: 'translateY(26px)', opacity: 0 }, 900, 180, 70);
+  play('[data-a="media"] img', { transform: 'scale(1.2)' }, 1700, 0);
+  play('[data-a="facts"] li', { transform: 'translateY(18px)', opacity: 0 }, 800, 400, 70);
 }

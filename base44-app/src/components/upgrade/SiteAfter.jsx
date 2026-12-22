@@ -1,7 +1,7 @@
 /**
  * De nieuwe voorbeeldsite, één ontwerp per branche (data-look).
  *
- * mode 'device': binnen het upgrade-ding. De laag is inert, dus de kop is
+ * mode 'device': binnen het voorbeeld. De laag is inert, dus de kop is
  *                geen heading.
  * mode 'page'  : op /voorbeeld/, als echte pagina met een h1.
  *

@@ -1,7 +1,7 @@
 /**
  * De bestelbon.
  *
- * - Rekent mee met het upgrade-ding: de naam op de bon, het veld 'Naam van
+ * - Rekent mee met het voorbeeld: de naam op de bon, het veld 'Naam van
  *   je zaak' en de branche volgen wat de bezoeker daar koos, tot hij hier
  *   zelf iets aanpast. Andersom werkt het ook. Zonder getypte naam staat er
  *   'jouw zaak' op de bon.
@@ -10,7 +10,7 @@
  *   niet, of is dit de preview zonder Base44, dan staat dezelfde bon klaar
  *   voor WhatsApp en mail.
  */
-import { gsap, reducedMotion } from './motion/core';
+import { reducedMotion } from './motion';
 import { validateLead, leadSummary, type LeadField, type LeadLabels, type LeadPayload } from '../lib/lead';
 import { isTradeId } from '../data/trade-ids';
 import { currentName, getState, setState, subscribe } from './state';
@@ -51,7 +51,7 @@ export function initOrder(root: HTMLElement): void {
     const state = getState();
     if (slipName) {
       /* Nog niets getypt: dan 'jouw zaak', niet de voorbeeldnaam uit het
-         upgrade-ding. Op de bon staat alleen wat van de bezoeker zelf is. */
+         voorbeeld. Op de bon staat alleen wat van de bezoeker zelf is. */
       const name = state.typed.trim() ? currentName() : (slipName.dataset.fallback ?? '');
       if (slipName.textContent !== name) {
         slipName.textContent = name;
@@ -122,10 +122,6 @@ export function initOrder(root: HTMLElement): void {
     if (!success) return;
     success.hidden = false;
     success.focus({ preventScroll: true });
-    if (!reducedMotion()) {
-      gsap.from(success, { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out' });
-      gsap.from(success.querySelector('.slip-stamp'), { scale: 2.4, opacity: 0, rotate: -40, duration: 0.6, ease: 'back.out(1.6)', delay: 0.2 });
-    }
     success.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }
 

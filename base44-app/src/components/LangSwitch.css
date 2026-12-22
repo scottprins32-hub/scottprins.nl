@@ -1,10 +1,8 @@
-/* Uit LangSwitch.astro (Astro, scoped). In React gelden deze regels globaal; de klassen zijn per onderdeel uniek. */
 .lang {
   display: inline-flex;
   align-items: center;
-  gap: 0.125rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -14,23 +12,25 @@
   justify-content: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  border-radius: 999px;
-  color: var(--color-mute);
-  transition: color 0.2s;
+  color: var(--color-grey);
 }
 .lang-link:hover {
-  color: var(--color-bone);
+  color: var(--color-indigo);
 }
 .lang-link.is-active {
-  color: var(--color-bone);
+  color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.35em;
 }
-.lang-paper .lang-link {
-  color: var(--color-paper-mute);
+.on-ink .lang-link {
+  color: var(--color-grey-on-ink);
 }
-.lang-paper .lang-link:hover,
-.lang-paper .lang-link.is-active {
-  color: var(--color-paper-ink);
+.on-ink .lang-link:hover,
+.on-ink .lang-link.is-active {
+  color: var(--color-paper);
+}
+.menu .lang,
+.footer .lang {
+  margin-left: -0.75rem;
 }

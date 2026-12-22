@@ -1,24 +1,11 @@
-/* Uit Logo.astro (Astro, scoped). In React gelden deze regels globaal; de klassen zijn per onderdeel uniek. */
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-.logo-mark {
+  display: block;
   width: auto;
-  height: 1.25rem;
-  flex: none;
+  height: 1.45rem;
 }
-.logo-word {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  font-stretch: 100%;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.logo-dot {
+  fill: var(--color-indigo);
 }
-.logo-word b {
-  font-weight: 700;
+.on-ink .logo-dot {
+  fill: var(--color-indigo-on-ink);
 }

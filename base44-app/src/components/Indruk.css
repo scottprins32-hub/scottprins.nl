@@ -1,0 +1,31 @@
+.indruk-grid {
+  display: grid;
+  gap: 2rem 4rem;
+}
+.indruk-title {
+  margin: 0;
+  font-size: clamp(2.05rem, 5.6vw, 4.4rem);
+}
+.indruk-body {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 34rem;
+}
+.indruk-body p {
+  margin: 0;
+}
+.indruk-body .indruk-punch {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.indruk-source {
+  font-size: 0.875rem;
+}
+@media (min-width: 64rem) {
+  .indruk-grid {
+    grid-template-columns: 6fr 5fr;
+  }
+}

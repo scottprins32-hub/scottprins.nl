@@ -42,6 +42,7 @@ const nav = {
 } as const;
 
 const hero = {
+  label: 'Webdesign uit Badhoevedorp',
   titleStart: 'Onder je website zit een',
   titleAccent: 'betere',
   titleEnd: '.',
@@ -51,25 +52,15 @@ const hero = {
 } as const;
 
 const device = {
-  regionLabel: 'Interactief voorbeeld: van oude naar nieuwe website',
+  regionLabel: 'Voorbeeld: van oude naar nieuwe website',
   tablistLabel: 'Kies je branche',
-  nameLabel: 'Naam van je zaak',
-  namePlaceholder: 'Typ je bedrijfsnaam',
-  hintFine: 'Houd de muis ingedrukt om te upgraden',
-  hintCoarse: 'Houd je duim op de site',
-  hintLonger: 'Iets langer vasthouden',
-  upgrade: 'Upgrade',
-  reset: 'Terug naar de oude',
-  revealedBefore: 'Dit is',
-  revealedAfter: `Voor ${PRIJS}.`,
-  openFull: 'Open als echte site',
-  claim: 'Claim deze site',
-  srDescription:
-    'Bovenop ligt een verouderde website, eronder een nieuwe versie van dezelfde zaak. Houd de site ingedrukt of gebruik de knop Upgrade om de nieuwe versie te tonen. Met de tabs kies je een branche, in het tekstveld typ je de naam van je eigen zaak.',
-  srRevealed: 'De nieuwe versie is zichtbaar.',
-  srReset: 'De oude versie is weer zichtbaar.',
-  beforeTag: 'Zo ziet de gemiddelde site eruit',
-  afterTag: 'Zo kan het',
+  nameLabel: 'Zet je eigen naam erop',
+  namePlaceholder: 'Naam van je zaak',
+  sliderLabel: 'Schuif tussen de oude en de nieuwe website',
+  /** Wat een schermlezer voorleest; {n} is hoeveel procent nieuw er in beeld is. */
+  sliderValue: '{n}% van de nieuwe site in beeld',
+  caption: 'Sleep de lijn. Links de gemiddelde site, rechts hoe het kan.',
+  openFull: 'Open de nieuwe site op ware grootte',
 } as const;
 
 /* Teksten per branche. `before` is de verouderde site (bewust zo), `after`
@@ -236,24 +227,8 @@ const oldSite = {
   ],
 } as const;
 
-const vijftig = {
-  label: 'Eerste indruk',
+const indruk = {
   title: 'Je hebt 50 milliseconden.',
-  hud: '2 × 50 ms',
-  intro: 'Twee websites, elk 50 milliseconden. Kijk naar het kruisje en kies welke zaak je zou bellen.',
-  play: 'Start de test',
-  compare: 'Zet ze naast elkaar',
-  ask: 'Welke zaak zou je bellen?',
-  site: 'Site',
-  old: 'oud',
-  new: 'nieuw',
-  picked: 'jouw keuze',
-  pickedNew: 'Je koos de nieuwe, zonder één woord te lezen. Zo snel kiezen je klanten ook.',
-  pickedOld: 'Je koos de oude. Bekijk ze nu rustig naast elkaar: welke past bij jouw zaak?',
-  reducedVerdict: 'Zo kort is 50 milliseconden: drie beeldjes op je scherm. Welke van deze twee zou jij bellen?',
-  flashReduced: 'Zo kort is 50 milliseconden: drie beeldjes op je scherm.',
-  replay: 'Nog een keer',
-  claim: 'Claim de nieuwe',
   body: [
     'Zo snel oordeelt een bezoeker over je website, nog voordat er één woord gelezen is. En dat eerste oordeel kleurt alles wat daarna komt.',
     'Wie dan afhaakt, klikt terug naar Google. Naar de volgende in de lijst.',
@@ -379,7 +354,7 @@ const about = {
     },
     {
       name: 'scottprins.nl',
-      text: 'De site waar je nu op staat. Inclusief dat ding bovenaan.',
+      text: 'De site waar je nu op staat. Inclusief de schuif bovenaan.',
       href: '#upgrade',
     },
   ],
@@ -508,20 +483,14 @@ const footer = {
   privacyLink: 'Privacyverklaring',
   termsLink: 'Algemene voorwaarden',
   rights: `© ${new Date().getFullYear()} ${site.legalName}`,
-  timer: 'Je bent hier nu {tijd}. Tijd genoeg voor {aantal} eerste indrukken.',
   credits: 'Foto’s in de voorbeelden: StockSnap (CC0).',
 } as const;
 
 /** Het eerste bericht in WhatsApp, zodat niemand hoeft te bedenken wat hij typt.
-    {name} wordt de naam die de bezoeker in het upgrade-ding typte. */
+    {name} wordt de naam die de bezoeker bij het voorbeeld typte. */
 const whatsapp = {
   generic: 'Hoi Scott, ik heb een vraag over een website.',
   named: 'Hoi Scott, ik wil graag een website voor {name}.',
-} as const;
-
-const sticky = {
-  price: PRIJS,
-  cta: 'Claim je site',
 } as const;
 
 const voorbeeld = {
@@ -547,14 +516,13 @@ export const nl = {
   device,
   trades,
   oldSite,
-  vijftig,
+  indruk,
   price,
   process,
   about,
   faq,
   order,
   footer,
-  sticky,
   whatsapp,
   voorbeeld,
   notFound,

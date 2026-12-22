@@ -1,7 +1,6 @@
 /**
- * Wat de bezoeker in het upgrade-ding kiest (naam en branche), gedeeld met
- * de bestelbon en de 50-milliseconden-test. Eén module, dus één instantie
- * per pagina.
+ * Wat de bezoeker bij het voorbeeld kiest (naam en branche), gedeeld met
+ * de bestelbon. Eén module, dus één instantie per pagina.
  *
  * De naam blijft in de browser; hij gaat pas mee als de bezoeker de bon
  * verstuurt (zo staat het ook in de privacyverklaring).
@@ -12,13 +11,12 @@ export interface SiteState {
   /** Wat de bezoeker typte, onbewerkt. Leeg = nog niets getypt. */
   typed: string;
   trade: TradeId;
-  revealed: boolean;
 }
 
 type Listener = (state: Readonly<SiteState>, changed: Partial<SiteState>) => void;
 
 const KEY = 'sp-keuze';
-const state: SiteState = { typed: '', trade: DEFAULT_TRADE, revealed: false };
+const state: SiteState = { typed: '', trade: DEFAULT_TRADE };
 const listeners = new Set<Listener>();
 
 /* Wat je koos blijft bewaard zolang dit tabblad open is, zodat je naam er

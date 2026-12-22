@@ -1,61 +1,59 @@
-/* Uit SiteFooter.astro (Astro, scoped). In React gelden deze regels globaal; de klassen zijn per onderdeel uniek. */
 .footer {
-  padding-block: clamp(5rem, 10vw, 9rem) clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--color-line);
+  padding-block: clamp(4rem, 9vw, 7.5rem) 2.25rem;
 }
 .footer-closer {
-  display: grid;
-  justify-items: start;
-  gap: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
 }
 .footer-title {
-  max-width: 14ch;
+  max-width: 13ch;
   margin: 0;
-  font-size: var(--text-display-xl);
+  font-size: clamp(2.3rem, 6.9vw, 5.6rem);
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem 2rem;
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--color-line);
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 2rem;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line-on-ink);
 }
 .footer-col p {
   margin: 0;
-  color: var(--color-bone-2);
 }
 .footer-label {
-  margin: 0 0 1rem;
-  color: var(--color-mute);
+  margin: 0 0 0.75rem;
 }
 .footer-link {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.75rem;
-  color: var(--color-bone-2);
   width: fit-content;
+  min-height: 2.75rem;
 }
 .footer-link:hover {
-  color: var(--color-bone);
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .footer-link .icon {
+  flex: none;
   width: 1.15rem;
   height: 1.15rem;
-  flex: none;
 }
-.footer-note {
+.footer-col .footer-note {
   max-width: 18rem;
-  margin-top: 0.75rem !important;
+  margin-top: 0.5rem;
   font-size: 0.875rem;
-  color: var(--color-mute) !important;
+  color: var(--color-grey-on-ink);
 }
-.footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin-top: 1rem !important;
+.footer-col .footer-legal {
+  display: grid;
+  justify-items: start;
+  margin-top: 0.4rem;
 }
 .footer-legal a {
   display: inline-flex;
@@ -66,35 +64,17 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 .footer-bottom {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-top: 2.75rem;
   font-size: 0.875rem;
-  color: var(--color-mute);
+  color: var(--color-grey-on-ink);
 }
 .footer-bottom p {
   margin: 0;
-}
-.footer-timer:empty {
-  display: none;
-}
-@media (min-width: 48rem) {
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 64rem) {
-  .footer-closer {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-  .footer-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .footer-end {
-    align-items: flex-end;
-  }
 }

@@ -12,6 +12,7 @@ import { initPage } from '@/scripts/page';
 import SkipLink from '@/components/SkipLink';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
+import Words from '@/components/Words';
 import Icon from '@/components/Icon';
 import './NotFound.css';
 
@@ -28,14 +29,14 @@ export default function NotFound() {
       <main id="main" tabIndex={-1} className="lost">
         <div className="wrap">
           <p className="label lost-code">404</p>
-          <h1 className="display lost-title">{notFound.title}</h1>
+          <h1 className="display lost-title" data-reveal="title"><Words text={notFound.title} /></h1>
           <p className="lead lost-text">{notFound.text}</p>
           <div className="lost-actions">
-            <a className="btn btn-signal" href={url('/')} data-magnetic="">
+            <a className="btn btn-main" href={url('/')}>
               {notFound.home}
               <Icon name="arrow-right" />
             </a>
-            <a className="btn btn-ghost" href={url('/en/')} lang="en">
+            <a className="btn btn-line" href={url('/en/')} lang="en">
               {notFound.other}
             </a>
           </div>

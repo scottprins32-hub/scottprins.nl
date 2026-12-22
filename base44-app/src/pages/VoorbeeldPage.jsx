@@ -12,7 +12,6 @@ import { url } from '@/lib/url';
 import { usePageHead } from '@/lib/head';
 import { useLocale, useT } from '@/lib/locale';
 import { siteIntro } from '@/scripts/site-intro';
-import { reducedMotion } from '@/scripts/motion/core';
 import { currentName, setState } from '@/scripts/state';
 import SkipLink from '@/components/SkipLink';
 import SiteAfter from '@/components/upgrade/SiteAfter';
@@ -35,7 +34,7 @@ function personalise(root, trade, suffix) {
   for (const el of root.querySelectorAll('[data-naam]')) el.textContent = name;
   document.title = `${name} | ${suffix}`;
   const site = root.querySelector('.new');
-  if (site && !reducedMotion()) siteIntro(site);
+  if (site) siteIntro(site);
 }
 
 export default function VoorbeeldPage({ trade }) {
@@ -69,7 +68,7 @@ export default function VoorbeeldPage({ trade }) {
           <Icon name="arrow-left" />
           <span>{v.back}</span>
         </a>
-        <a className="btn btn-signal vb-claim" href={`${home}#bestellen`}>
+        <a className="btn btn-main vb-claim" href={`${home}#bestellen`}>
           {v.claim}
           <Icon name="arrow-right" />
         </a>
