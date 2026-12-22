@@ -1,7 +1,7 @@
 .logo {
   display: block;
   width: auto;
-  height: 1.45rem;
+  height: 1.5rem;
 }
 .logo-dot {
   fill: var(--color-indigo);

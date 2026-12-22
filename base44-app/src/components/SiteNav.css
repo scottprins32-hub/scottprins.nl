@@ -125,15 +125,28 @@
     margin-right: -0.6rem;
   }
 }
-@media (max-width: 24rem) {
+/* Telefoon: naam, knop en menu passen naast elkaar, ook in het Engels. */
+@media (max-width: 29.99rem) {
   .nav-inner {
     gap: 0.5rem;
   }
+  .nav .logo {
+    height: 1.3rem;
+  }
   .nav-cta {
-    padding-inline: 0.9rem;
+    padding-inline: 0.8rem;
   }
 }
-@media (max-width: 22.4rem) {
+@media (max-width: 24rem) {
+  .nav .logo {
+    height: 1.2rem;
+  }
+  .nav-cta {
+    padding-inline: 0.7rem;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 21.9rem) {
   .nav .nav-cta {
     display: none;
   }

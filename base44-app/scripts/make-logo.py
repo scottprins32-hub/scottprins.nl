@@ -54,10 +54,10 @@ def draw(text, tracking=0, word=0):
 
 def mark(text, r, gap, **kw):
     """Letters plus punt, bijgesneden tot de vorm zelf."""
-    d, (x0, y0, x1, _) = draw(text, **kw)
+    d, (x0, y0, x1, y1) = draw(text, **kw)
     cx, cy = x1 + gap + r, -r  # de punt staat op de basislijn
-    y1 = 14                    # ronde letters zakken net onder de lijn
-    box = (round(x0, 1), round(y0, 1), round(cx + r - x0, 1), round(y1 - y0, 1))
+    x0, y0, y1 = x0 - 4, y0 - 4, y1 + 4  # een haar lucht, anders snijdt de rand mee
+    box = (round(x0, 1), round(y0, 1), round(cx + r + 4 - x0, 1), round(y1 - y0, 1))
     return {'d': d, 'cx': round(cx, 1), 'cy': cy, 'r': r, 'box': box}
 
 

@@ -182,6 +182,8 @@
   background-color: #ffffff;
   color: var(--color-ink);
   font: inherit;
+  /* Het label erboven blijft in beeld, onder de navigatie. */
+  scroll-margin-top: 8rem;
 }
 .field textarea {
   resize: vertical;
